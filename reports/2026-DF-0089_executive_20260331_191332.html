@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Summary — 2026-DF-0089</title>
+<style>
+  :root {
+    --navy: #0d1b2e; --blue: #1e4080; --accent: #c8102e;
+    --text: #1a1a1a; --muted: #555; --border: #c0c0c0;
+    --bg-light: #f5f7fa;
+    --critical: #dc2626; --high: #ea580c; --medium: #ca8a04; --low: #2563eb; --info: #6b7280;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: var(--text); background: #fff; line-height: 1.6; }
+  @media print { body { font-size: 10pt; } .no-print { display: none !important; } }
+  .cover-page {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 2in 1.25in; text-align: center; page-break-after: always;
+    background: linear-gradient(160deg, #0d1b2e 0%, #1e4080 100%);
+    color: #fff;
+  }
+  .cover-logo { font-size: 3rem; font-weight: 900; letter-spacing: -2px; margin-bottom: 0.5rem; }
+  .cover-agency { font-size: 11pt; letter-spacing: 4px; text-transform: uppercase; opacity: 0.8; margin-bottom: 2rem; }
+  .cover-title { font-size: 28pt; font-weight: 900; margin-bottom: 0.5rem; line-height: 1.2; }
+  .cover-subtitle { font-size: 13pt; opacity: 0.8; margin-bottom: 2rem; }
+  .cover-badge { display: inline-block; background: var(--accent); color: #fff; font-size: 9pt; font-weight: 700; letter-spacing: 2px; padding: 5px 16px; text-transform: uppercase; margin-bottom: 2rem; }
+  .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; max-width: 450px; }
+  .cover-meta-item { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px; }
+  .cover-meta-label { font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.6; margin-bottom: 2px; }
+  .cover-meta-value { font-size: 10.5pt; font-weight: 600; }
+  .report-header { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 1in; border-bottom: 2px solid var(--navy); font-size: 8.5pt; color: var(--muted); background: var(--bg-light); }
+  .report-body { max-width: 8.5in; margin: 0 auto; padding: 0.75in 1in; }
+  .section { margin-bottom: 2.5rem; }
+  .section-heading { font-size: 15pt; font-weight: 900; color: var(--navy); border-bottom: 3px solid var(--blue); padding-bottom: 4px; margin-bottom: 1rem; }
+  .section-intro { font-size: 11pt; color: var(--muted); margin-bottom: 1.5rem; }
+  /* Metric cards */
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0; }
+  .metric-card { border-radius: 6px; padding: 1.25rem 1rem; text-align: center; }
+  .metric-card.critical { background: #fef2f2; border: 2px solid var(--critical); }
+  .metric-card.high     { background: #fff7ed; border: 2px solid var(--high); }
+  .metric-card.medium   { background: #fefce8; border: 2px solid var(--medium); }
+  .metric-card.low      { background: #eff6ff; border: 2px solid var(--low); }
+  .metric-number { font-size: 32pt; font-weight: 900; line-height: 1; }
+  .metric-card.critical .metric-number { color: var(--critical); }
+  .metric-card.high     .metric-number { color: var(--high); }
+  .metric-card.medium   .metric-number { color: var(--medium); }
+  .metric-card.low      .metric-number { color: var(--low); }
+  .metric-label { font-size: 8.5pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  /* Summary overview */
+  .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .overview-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .overview-card-header { background: var(--navy); color: #fff; padding: 8px 14px; font-weight: 700; font-size: 10pt; letter-spacing: 0.5px; text-transform: uppercase; }
+  .overview-card-body { padding: 12px 14px; }
+  .overview-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #e2e8f0; font-size: 10pt; }
+  .overview-row:last-child { border-bottom: none; }
+  .overview-row-label { color: var(--muted); }
+  .overview-row-value { font-weight: 600; }
+  /* Key findings */
+  .key-finding { border-left: 4px solid var(--accent); padding: 10px 14px; margin-bottom: 1rem; background: var(--bg-light); border-radius: 0 4px 4px 0; }
+  .key-finding-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .sev-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .sev-dot-critical { background: var(--critical); }
+  .sev-dot-high     { background: var(--high); }
+  .sev-dot-medium   { background: var(--medium); }
+  .sev-dot-low      { background: var(--low); }
+  .key-finding-title { font-weight: 700; font-size: 10.5pt; }
+  .key-finding-desc { font-size: 10pt; color: #374151; }
+  /* Timeline compact */
+  .timeline-compact { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .timeline-compact-row { display: grid; grid-template-columns: 180px 1fr; gap: 0; }
+  .timeline-compact-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .timeline-compact-dt { padding: 8px 12px; background: var(--bg-light); font-size: 9pt; font-weight: 700; color: var(--muted); display: flex; align-items: center; }
+  .timeline-compact-event { padding: 8px 12px; font-size: 10pt; }
+  /* Next steps */
+  .next-steps li { padding: 6px 0; border-bottom: 1px solid #e2e8f0; font-size: 10.5pt; }
+  /* Footer */
+  .report-footer { margin-top: 3rem; padding: 0.5rem 0; border-top: 2px solid var(--navy); font-size: 8pt; color: var(--muted); display: flex; justify-content: space-between; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 8pt; font-weight: 700; text-transform: uppercase; color: #fff; }
+  .badge-critical { background: var(--critical); }
+  .badge-high     { background: var(--high); }
+  .badge-medium   { background: var(--medium); }
+  .badge-low      { background: var(--low); }
+  .badge-info     { background: var(--info); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ COVER PAGE ═════════════════════════════════════ -->
+<div class="cover-page">
+  <div class="cover-logo">FR</div>
+  <div class="cover-agency">FBI CART — Cyber Division — Digital Forensics</div>
+  <div class="cover-title">Executive Summary</div>
+  <div class="cover-subtitle">Operation Phantom Wire</div>
+  <div class="cover-badge">UNCLASSIFIED // FOR OFFICIAL USE ONLY</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Case Number</div>
+      <div class="cover-meta-value">2026-DF-0089</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Examiner</div>
+      <div class="cover-meta-value">Edward Marez</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Date Opened</div>
+      <div class="cover-meta-value">2026-03-31</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Report Date</div>
+      <div class="cover-meta-value">2026-03-31</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ HEADER ══════════════════════════════════════════ -->
+<div class="report-header">
+  <span><strong>2026-DF-0089</strong> — Operation Phantom Wire</span>
+  <span>EXECUTIVE SUMMARY — CONFIDENTIAL</span>
+  <span>2026-03-31</span>
+</div>
+
+<div class="report-body">
+
+  <!-- ── OVERVIEW ───────────────────────────────────────────────── -->
+  <section class="section">
+    <h2 class="section-heading">Investigation Overview</h2>
+    
+    <p style="font-size:11.5pt; line-height:1.8;">The FBI Computer Analysis and Response Team (CART) conducted a digital forensic examination of evidence seized pursuant to Search Warrant No. 2026-SW-1234 in the matter of United States v. Jason Davis, a suspected insider threat at NovaStar Technologies, Inc. The examination revealed compelling evidence of a premeditated trade secret theft scheme spanning approximately 4 months. The subject systematically exfiltrated 47.3 GB of proprietary source code to a personal external drive, transmitted confidential architecture documents to a competing company (QuantumDrive Technologies) via corporate email, utilized personal cloud storage (Dropbox) as an additional exfiltration channel, and attempted to destroy digital evidence using disk-wiping software in the days prior to the search warrant execution. The evidence supports prosecution under 18 U.S.C. § 1832 (Trade Secret Theft), 18 U.S.C. § 1030 (CFAA), 18 U.S.C. § 1343 (Wire Fraud), and potentially 18 U.S.C. § 1519 (Obstruction).</p>
+    
+
+    <div class="metrics-grid">
+      <div class="metric-card critical">
+        <div class="metric-number">2</div>
+        <div class="metric-label">Critical</div>
+      </div>
+      <div class="metric-card high">
+        <div class="metric-number">3</div>
+        <div class="metric-label">High</div>
+      </div>
+      <div class="metric-card medium">
+        <div class="metric-number">2</div>
+        <div class="metric-label">Medium</div>
+      </div>
+      <div class="metric-card low">
+        <div class="metric-number">0</div>
+        <div class="metric-label">Low</div>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="overview-card-header">Case Details</div>
+        <div class="overview-card-body">
+          <div class="overview-row"><span class="overview-row-label">Case Number</span><span class="overview-row-value">2026-DF-0089</span></div>
+          <div class="overview-row"><span class="overview-row-label">Case Type</span><span class="overview-row-value">Corporate Insider Threat / Economic Espionage</span></div>
+          <div class="overview-row"><span class="overview-row-label">Status</span><span class="overview-row-value">ACTIVE</span></div>
+          <div class="overview-row"><span class="overview-row-label">Legal Authority</span><span class="overview-row-value">Search Warrant</span></div>
+          <div class="overview-row"><span class="overview-row-label">Examiner</span><span class="overview-row-value">Edward Marez</span></div>
+          <div class="overview-row"><span class="overview-row-label">Agency</span><span class="overview-row-value">FBI CART — Cyber Division</span></div>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-card-header">Examination Statistics</div>
+        <div class="overview-card-body">
+          <div class="overview-row"><span class="overview-row-label">Evidence Items</span><span class="overview-row-value">4</span></div>
+          <div class="overview-row"><span class="overview-row-label">Total Findings</span><span class="overview-row-value">7</span></div>
+          <div class="overview-row"><span class="overview-row-label">Timeline Events</span><span class="overview-row-value">13</span></div>
+          <div class="overview-row"><span class="overview-row-label">Date Opened</span><span class="overview-row-value">2026-03-31</span></div>
+          <div class="overview-row"><span class="overview-row-label">Classification</span><span class="overview-row-value">UNCLASSIFIED // FOR OFFICIAL USE ONLY</span></div>
+          <div class="overview-row"><span class="overview-row-label">Report Date</span><span class="overview-row-value">2026-03-31</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── KEY FINDINGS ───────────────────────────────────────────── -->
+  <section class="section">
+    <h2 class="section-heading">Key Findings</h2>
+    <p class="section-intro">The following findings represent the most significant forensic discoveries.
+    Full technical details are available in the complete Forensic Examination Report.</p>
+    
+    
+    <div class="key-finding">
+      <div class="key-finding-header">
+        <div class="sev-dot sev-dot-critical"></div>
+        <span class="badge badge-critical">critical</span>
+        <span class="key-finding-title">Mass exfiltration of proprietary source code to external drive</span>
+      </div>
+      <div class="key-finding-desc">Forensic examination of the Dell Latitude 7520 (EV-001) and Seagate external HDD (EV-002) revealed that between January 8, 2026 and January 30, 2026, the subject copied approximately 47.3 GB of NovaSt…</div>
+    </div>
+    
+    <div class="key-finding">
+      <div class="key-finding-header">
+        <div class="sev-dot sev-dot-critical"></div>
+        <span class="badge badge-critical">critical</span>
+        <span class="key-finding-title">Email communications evidence of trade secret solicitation</span>
+      </div>
+      <div class="key-finding-desc">Review of the corporate email archive (EV-003) identified a series of email exchanges between the subject (jdavis@novastar.com) and a recruiter from QuantumDrive Technologies between December 2025 and…</div>
+    </div>
+    
+    <div class="key-finding">
+      <div class="key-finding-header">
+        <div class="sev-dot sev-dot-high"></div>
+        <span class="badge badge-high">high</span>
+        <span class="key-finding-title">Recovered 847 deleted browser history entries — competitor website research</span>
+      </div>
+      <div class="key-finding-desc">Forensic carving of unallocated disk space on EV-001 recovered 847 deleted Chrome browser history records. Analysis reveals the subject conducted extensive research on QuantumDrive Technologies — Nova…</div>
+    </div>
+    
+    <div class="key-finding">
+      <div class="key-finding-header">
+        <div class="sev-dot sev-dot-high"></div>
+        <span class="badge badge-high">high</span>
+        <span class="key-finding-title">USB device insertion events corroborate additional exfiltration</span>
+      </div>
+      <div class="key-finding-desc">Windows registry analysis and System Event Log (Event ID 20001) artifacts from EV-001 identified 14 USB storage device insertion events over the investigation period, with 9 events occurring outside b…</div>
+    </div>
+    
+    <div class="key-finding">
+      <div class="key-finding-header">
+        <div class="sev-dot sev-dot-high"></div>
+        <span class="badge badge-high">high</span>
+        <span class="key-finding-title">Cloud storage sync activity — files uploaded to personal Dropbox account</span>
+      </div>
+      <div class="key-finding-desc">Analysis of Dropbox application artifacts on EV-001 reveals that 2,841 files totaling 8.7 GB were synced to the subject&#39;s personal Dropbox account (j.davis.personal@gmail.com) between January 15-28, 2…</div>
+    </div>
+    
+    <div class="key-finding">
+      <div class="key-finding-header">
+        <div class="sev-dot sev-dot-medium"></div>
+        <span class="badge badge-medium">medium</span>
+        <span class="key-finding-title">RAM analysis reveals active VPN connection to QuantumDrive network</span>
+      </div>
+      <div class="key-finding-desc">Live system memory acquisition (EV-001, performed at time of seizure) analyzed with Volatility Framework revealed an active OpenVPN connection established to vpn.quantumdrive.com (IP: 198.51.100.42) a…</div>
+    </div>
+    
+    <div class="key-finding">
+      <div class="key-finding-header">
+        <div class="sev-dot sev-dot-medium"></div>
+        <span class="badge badge-medium">medium</span>
+        <span class="key-finding-title">Evidence of attempted anti-forensics — disk wiping tool artifacts</span>
+      </div>
+      <div class="key-finding-desc">Prefetch file analysis and registry artifacts on EV-001 show that the application &#39;Eraser.exe&#39; (a disk wiping tool) was executed 3 times in the 48 hours prior to the search warrant execution. $I30 sla…</div>
+    </div>
+    
+    
+    
+  </section>
+
+  <!-- ── TIMELINE SNAPSHOT ─────────────────────────────────────── -->
+  
+  <section class="section">
+    <h2 class="section-heading">Timeline Snapshot</h2>
+    <p class="section-intro">Key events in chronological order. Full timeline in the complete report.</p>
+    <div class="timeline-compact">
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2025-11-03 09:22:00</div>
+        <div class="timeline-compact-event"><strong>First contact: subject communicates with QuantumDrive recruiter</strong> — Subject (Jason Davis)</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2025-12-08 18:44:00</div>
+        <div class="timeline-compact-event"><strong>Subject emails proprietary architecture document to QuantumDrive</strong> — Jason Davis / jdavis@novastar.com</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-01-07 23:41:17</div>
+        <div class="timeline-compact-event"><strong>Automated exfiltration task created on company laptop</strong> — Jason Davis (JDAVIS\jdavis)</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-01-08 02:00:00</div>
+        <div class="timeline-compact-event"><strong>First automated robocopy exfiltration execution</strong> — Scheduled Task (SYS_UPDATE_CHK)</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-01-10 22:47:00</div>
+        <div class="timeline-compact-event"><strong>First USB device insertion — unknown device</strong> — Jason Davis</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-01-15 10:30:00</div>
+        <div class="timeline-compact-event"><strong>Personal Dropbox sync begins — corporate files uploaded to personal account</strong> — Jason Davis</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-01-30 02:00:00</div>
+        <div class="timeline-compact-event"><strong>Final automated robocopy exfiltration (session 23)</strong> — Scheduled Task</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-01-31 08:15:00</div>
+        <div class="timeline-compact-event"><strong>Subject submits resignation letter to NovaStar HR</strong> — Jason Davis</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-02-01 01:33:44</div>
+        <div class="timeline-compact-event"><strong>Eraser.exe first executed — attempted evidence destruction</strong> — Jason Davis</div>
+      </div>
+      
+      <div class="timeline-compact-row">
+        <div class="timeline-compact-dt">2026-02-05 09:00:00</div>
+        <div class="timeline-compact-event"><strong>NovaStar security team contacts FBI Cyber Division</strong> — NovaStar Security / FBI</div>
+      </div>
+      
+    </div>
+    
+    <p style="font-size:9pt; color:var(--muted); margin-top:4px; font-style:italic;">
+      Showing 10 of 13 total timeline events.
+    </p>
+    
+  </section>
+  
+
+  <!-- ── SCOPE ─────────────────────────────────────────────────── -->
+  
+  <section class="section">
+    <h2 class="section-heading">Scope of Examination</h2>
+    <p>Examination of digital devices seized pursuant to Search Warrant No. 2026-SW-1234, including the subject&#39;s company-issued laptop, personal external hard drive, and company-hosted email and cloud storage accounts. The examination is limited to evidence of unauthorized access, data exfiltration, and communications related to the alleged trade secret theft.</p>
+  </section>
+  
+
+  <!-- ── CONCLUSIONS ───────────────────────────────────────────── -->
+  <section class="section">
+    <h2 class="section-heading">Conclusions and Recommendations</h2>
+    
+    <p>Based on the digital forensic examination conducted in this matter, it is my professional opinion, held to a reasonable degree of forensic certainty, that: (1) Jason Davis intentionally and systematically exfiltrated NovaStar Technologies proprietary source code and confidential documents to personal external storage and a personal cloud account between November 2025 and January 2026; (2) The exfiltration was automated using a scheduled task created specifically for this purpose, demonstrating premeditation and intent; (3) At least one confidential NovaStar document was transmitted directly to QuantumDrive Technologies via corporate email; (4) An active VPN connection to QuantumDrive&#39;s corporate network was established at the time of device seizure; and (5) Davis attempted to destroy forensic evidence using disk-wiping software after submitting his resignation and prior to the warrant execution. All opinions are based on forensic analysis conducted pursuant to NIST SP 800-86, SWGDE Best Practices, and FBI CART examination standards.</p>
+    
+
+    <h3 style="margin-top:1.5rem; font-size:11pt; color:var(--navy);">Recommended Next Steps</h3>
+    <ul class="next-steps" style="padding-left:1.5rem; margin-top:0.5rem;">
+      <li>Review the complete Forensic Examination Report for Case 2026-DF-0089</li>
+      <li>Consult with legal counsel regarding findings with critical and high severity</li>
+      <li>Preserve all evidence pursuant to applicable legal holds</li>
+      <li>Brief relevant stakeholders on investigation status</li>
+      
+      <li><strong>Immediate action required</strong> for 2 critical finding(s)</li>
+      
+    </ul>
+  </section>
+
+  <!-- ── FOOTER NOTE ───────────────────────────────────────────── -->
+  <div style="background:var(--bg-light); border:1px solid var(--border); padding:12px 16px; margin-top:2rem; font-size:9.5pt; color:var(--muted);">
+    <strong>Note:</strong> This executive summary is intended for non-technical audiences.
+    All findings are based on forensic examination conducted in accordance with NIST SP 800-86,
+    SWGDE Best Practices, and DOJ/FBI CART standards. For technical details, evidentiary specifics,
+    and legal analysis, refer to the full Forensic Examination Report and Expert Witness Report
+    for Case 2026-DF-0089.
+  </div>
+
+</div>
+
+<div class="report-footer" style="padding: 0.5rem 1in;">
+  <span>Case: 2026-DF-0089 — Executive Summary</span>
+  <span>UNCLASSIFIED // FOR OFFICIAL USE ONLY</span>
+  <span>Generated: 2026-03-31 | ForensicReporter v1.0</span>
+</div>
+
+</body>
+</html>

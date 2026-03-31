@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Evidence Inventory — {{ case.case_number }}</title>
+<style>
+  :root { --navy: #0d1b2e; --blue: #1e4080; --accent: #c8102e; --text: #1a1a1a; --muted: #555; --border: #c0c0c0; --bg: #f5f7fa; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: var(--text); background: #fff; line-height: 1.5; }
+  @media print { body { font-size: 9pt; } }
+  .header { background: var(--navy); color: #fff; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .header-title { font-size: 14pt; font-weight: 700; }
+  .header-sub { font-size: 9pt; opacity: 0.7; }
+  .header-class { font-size: 9pt; font-weight: 700; letter-spacing: 2px; }
+  .body { padding: 1.5rem; }
+  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  .meta-table td { padding: 5px 10px; border: 1px solid var(--border); font-size: 9.5pt; }
+  .meta-table td:first-child { background: var(--bg); font-weight: 600; width: 20%; }
+  h2 { font-size: 12pt; color: var(--navy); border-bottom: 2px solid var(--blue); padding-bottom: 4px; margin: 1.5rem 0 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 9pt; }
+  th { background: var(--navy); color: #fff; padding: 6px 8px; text-align: left; font-size: 8pt; letter-spacing: 0.5px; text-transform: uppercase; }
+  td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+  .hash { font-family: monospace; font-size: 8pt; word-break: break-all; }
+  .verified { color: #16a34a; font-weight: 700; }
+  .unverified { color: var(--accent); font-weight: 700; }
+  .coc-section { margin-top: 0.75rem; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; page-break-inside: avoid; }
+  .coc-title { font-weight: 700; font-size: 9.5pt; color: var(--navy); margin-bottom: 0.5rem; }
+  .coc-row { display: grid; grid-template-columns: 140px 1fr; gap: 4px; margin-bottom: 3px; font-size: 9pt; }
+  .coc-label { color: var(--muted); font-weight: 600; }
+  .evidence-block { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 1.5rem; overflow: hidden; page-break-inside: avoid; }
+  .evidence-block-header { display: grid; grid-template-columns: 100px 1fr auto; align-items: center; gap: 1rem; padding: 8px 12px; background: var(--navy); color: #fff; }
+  .ev-num { font-size: 11pt; font-weight: 700; }
+  .ev-type { font-size: 8pt; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+  .evidence-block-body { padding: 12px; }
+  .ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2rem; margin-bottom: 0.75rem; }
+  .ev-field-label { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .ev-field-value { font-size: 10pt; }
+  .footer { border-top: 2px solid var(--navy); padding: 0.5rem 1.5rem; font-size: 8pt; color: var(--muted); display: flex; justify-content: space-between; margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">Evidence Inventory &amp; Chain of Custody</div>
+    <div class="header-sub">{{ case.case_number }} — {{ case.case_name }}</div>
+  </div>
+  <div class="header-class">{{ case.classification }}</div>
+</div>
+
+<div class="body">
+  <table class="meta-table">
+    <tr><td>Case Number</td><td>{{ case.case_number }}</td><td>Examiner</td><td>{{ case.examiner_name }}</td></tr>
+    <tr><td>Case Name</td><td>{{ case.case_name }}</td><td>Agency</td><td>{{ case.agency }}</td></tr>
+    <tr><td>Legal Authority</td><td>{{ case.legal_authority }}</td><td>Report Date</td><td>{{ report_date }}</td></tr>
+    <tr><td>Authority Number</td><td>{{ case.authority_number }}</td><td>Total Items</td><td><strong>{{ evidence_items | length }}</strong></td></tr>
+  </table>
+
+  <!-- ── INVENTORY SUMMARY TABLE ──────────────────────────────── -->
+  <h2>Inventory Summary</h2>
+  <table>
+    <tr><th>#</th><th>Item Number</th><th>Description</th><th>Type</th><th>Status</th><th>Hash Verified</th></tr>
+    {% for ev in evidence_items %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><strong>{{ ev.item_number }}</strong><br><span style="font-size:8pt;color:var(--muted);">{{ ev.evidence_id }}</span></td>
+      <td>{{ ev.description }}</td>
+      <td>{{ ev.evidence_type }}</td>
+      <td>{{ ev.custody_status }}</td>
+      <td>{% if ev.hash_verified %}<span class="verified">✓ VERIFIED</span>{% else %}<span class="unverified">⚠ PENDING</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <!-- ── DETAILED EVIDENCE RECORDS ────────────────────────────── -->
+  <h2>Detailed Evidence Records with Chain of Custody</h2>
+
+  {% for ev in evidence_items %}
+  <div class="evidence-block">
+    <div class="evidence-block-header">
+      <div>
+        <div class="ev-num">{{ ev.item_number }}</div>
+        <div class="ev-type">{{ ev.evidence_type }}</div>
+      </div>
+      <div style="font-size:10.5pt; font-weight:600;">{{ ev.description }}</div>
+      <div style="font-size:9pt; opacity:0.7;">{{ ev.custody_status }}</div>
+    </div>
+    <div class="evidence-block-body">
+      <div class="ev-grid">
+        {% if ev.make or ev.model %}
+        <div><div class="ev-field-label">Make / Model</div><div class="ev-field-value">{{ ev.make }} {{ ev.model }}</div></div>
+        {% endif %}
+        {% if ev.serial_number %}
+        <div><div class="ev-field-label">Serial Number</div><div class="ev-field-value">{{ ev.serial_number }}</div></div>
+        {% endif %}
+        {% if ev.capacity %}
+        <div><div class="ev-field-label">Capacity</div><div class="ev-field-value">{{ ev.capacity }}</div></div>
+        {% endif %}
+        {% if ev.condition %}
+        <div><div class="ev-field-label">Condition</div><div class="ev-field-value">{{ ev.condition }}</div></div>
+        {% endif %}
+        {% if ev.acquisition_tool %}
+        <div><div class="ev-field-label">Acquisition Tool</div><div class="ev-field-value">{{ ev.acquisition_tool }}</div></div>
+        {% endif %}
+        {% if ev.acquisition_method %}
+        <div><div class="ev-field-label">Acquisition Method</div><div class="ev-field-value">{{ ev.acquisition_method }}</div></div>
+        {% endif %}
+        {% if ev.received_from %}
+        <div><div class="ev-field-label">Received From</div><div class="ev-field-value">{{ ev.received_from }}</div></div>
+        {% endif %}
+        {% if ev.current_location %}
+        <div><div class="ev-field-label">Current Location</div><div class="ev-field-value">{{ ev.current_location }}</div></div>
+        {% endif %}
+        <div><div class="ev-field-label">Date Received</div><div class="ev-field-value">{{ ev.date_received }}</div></div>
+      </div>
+
+      <!-- Hashes -->
+      <div style="margin-top:0.75rem;">
+        <div class="ev-field-label">Hash Values</div>
+        {% if ev.hash_md5 %}
+        <div style="margin-top:3px;"><strong>MD5:</strong> <span class="hash">{{ ev.hash_md5 }}</span></div>
+        {% endif %}
+        {% if ev.hash_sha1 %}
+        <div><strong>SHA-1:</strong> <span class="hash">{{ ev.hash_sha1 }}</span></div>
+        {% endif %}
+        {% if ev.hash_sha256 %}
+        <div><strong>SHA-256:</strong> <span class="hash">{{ ev.hash_sha256 }}</span></div>
+        {% endif %}
+        {% if not (ev.hash_md5 or ev.hash_sha1 or ev.hash_sha256) %}
+        <div style="color:var(--accent);">No hash values recorded.</div>
+        {% endif %}
+        <div style="margin-top:4px;">
+          <strong>Verification Status:</strong>
+          {% if ev.hash_verified %}<span class="verified">VERIFIED</span> on {{ ev.hash_verification_date }}
+          {% else %}<span class="unverified">NOT YET VERIFIED</span>{% endif %}
+        </div>
+      </div>
+
+      {% if ev.notes %}
+      <div style="margin-top:0.75rem;"><div class="ev-field-label">Notes</div><div>{{ ev.notes }}</div></div>
+      {% endif %}
+
+      <!-- Chain of Custody -->
+      <div class="coc-section">
+        <div class="coc-title">Chain of Custody Log ({{ ev.chain_of_custody | length }} entries)</div>
+        {% for entry in ev.chain_of_custody %}
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #{{ loop.index }} — {{ entry.action }}
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>{{ entry.date_time }}</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>{{ entry.performed_by }}</span></div>
+          {% if entry.received_from %}<div class="coc-row"><span class="coc-label">Received From:</span><span>{{ entry.received_from }}</span></div>{% endif %}
+          {% if entry.transferred_to %}<div class="coc-row"><span class="coc-label">Transferred To:</span><span>{{ entry.transferred_to }}</span></div>{% endif %}
+          {% if entry.location %}<div class="coc-row"><span class="coc-label">Location:</span><span>{{ entry.location }}</span></div>{% endif %}
+          {% if entry.condition %}<div class="coc-row"><span class="coc-label">Condition:</span><span>{{ entry.condition }}</span></div>{% endif %}
+          {% if entry.notes %}<div class="coc-row"><span class="coc-label">Notes:</span><span>{{ entry.notes }}</span></div>{% endif %}
+        </div>
+        {% endfor %}
+        {% if not ev.chain_of_custody %}
+        <div style="color:var(--muted); font-style:italic;">No chain of custody entries recorded.</div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+  {% endfor %}
+
+</div>
+
+<div class="footer">
+  <span>{{ case.case_number }} — Evidence Inventory</span>
+  <span>{{ case.classification }}</span>
+  <span>Generated: {{ report_date }} | ForensicReporter v1.0</span>
+</div>
+</body>
+</html>

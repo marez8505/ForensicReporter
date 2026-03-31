@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "title": "Digital Forensic Standards and Guidelines",
+    "description": "Industry and government standards governing digital forensic examination methodology, evidence handling, and documentation.",
+    "last_updated": "2026-01-01",
+    "compiled_by": "ForensicReporter Legal Engine"
+  },
+  "standards": [
+    {
+      "id": "NIST_SP_800_86",
+      "standard": "NIST SP 800-86",
+      "title": "Guide to Integrating Forensic Techniques into Incident Response",
+      "issuing_body": "National Institute of Standards and Technology (NIST)",
+      "year": "2006",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-86/final",
+      "description": "The primary NIST guide for digital forensic techniques. Provides comprehensive guidance on: collecting evidence from files, operating systems, network traffic, and applications; the forensic process from data collection through reporting; and integrating forensic techniques into incident response.",
+      "key_principles": [
+        "Examine all possible data sources",
+        "Use forensically sound methods to acquire data",
+        "Analyze data to determine how the incident occurred",
+        "Report findings in a manner appropriate for the target audience"
+      ],
+      "four_phase_process": {
+        "collection": "Identifying, labeling, recording, and acquiring data from sources while preserving data integrity",
+        "examination": "Processing collected data using a combination of automated and manual methods to identify and extract relevant information",
+        "analysis": "Analyzing the results of the examination using legally justifiable methods and techniques to derive useful information that addresses the questions driving the data collection",
+        "reporting": "Reporting the results of the analysis, which may include describing the actions used, explaining how tools and procedures were selected, determining what other actions need to be performed, and recommending improvements"
+      },
+      "evidence_handling_principles": [
+        "Maintain documented chain of custody",
+        "Store evidence in secure, access-controlled environment",
+        "Avoid tampering with original evidence",
+        "Create forensic images (bit-for-bit copies) before examination",
+        "Verify image integrity through hash values"
+      ],
+      "relevance_to_courts": "NIST SP 800-86 is widely cited in courts as establishing the standard of care for digital forensic examinations. Adherence to NIST guidelines supports Daubert admissibility."
+    },
+    {
+      "id": "SWGDE",
+      "standard": "SWGDE Best Practices",
+      "title": "Scientific Working Group on Digital Evidence (SWGDE) Standards",
+      "issuing_body": "Scientific Working Group on Digital Evidence (SWGDE)",
+      "year": "1998-present",
+      "url": "https://www.swgde.org",
+      "description": "SWGDE develops cross-disciplinary guidelines and standards for digital and multimedia evidence. Its documents cover everything from mobile device forensics to video analysis to cloud forensics.",
+      "key_documents": [
+        {
+          "title": "Best Practices for Computer Forensics",
+          "description": "Comprehensive guidelines for computer forensic examinations including evidence collection, examination, and reporting"
+        },
+        {
+          "title": "Best Practices for Mobile Phone Forensics",
+          "description": "Guidelines specific to mobile device examination, acquisition, and analysis"
+        },
+        {
+          "title": "Best Practices for Digital Evidence Collection",
+          "description": "Procedures for collecting digital evidence at crime scenes"
+        },
+        {
+          "title": "Core Competencies for Digital Forensics",
+          "description": "Defines the knowledge, skills, and abilities required of digital forensic examiners"
+        }
+      ],
+      "guiding_principles": [
+        "Actions taken to secure and collect evidence should not change that evidence",
+        "Persons accessing original digital evidence should be trained in digital forensics",
+        "All activity relating to seizure, access, storage, or transfer of digital evidence must be fully documented, preserved, and available for review",
+        "An individual is responsible for all actions taken with respect to digital evidence while it is in his or her possession",
+        "Any agency responsible for seizing, accessing, storing, or transferring digital evidence is responsible for compliance with these principles"
+      ],
+      "relevance_to_courts": "SWGDE guidelines are recognized by courts as setting the professional standard for digital forensic examiners. Compliance demonstrates adherence to peer-accepted methodology under Daubert."
+    },
+    {
+      "id": "ISO_27037",
+      "standard": "ISO/IEC 27037:2012",
+      "title": "Guidelines for Identification, Collection, Acquisition, and Preservation of Digital Evidence",
+      "issuing_body": "International Organization for Standardization (ISO) / International Electrotechnical Commission (IEC)",
+      "year": "2012",
+      "description": "International standard providing guidelines for handling digital evidence. Covers the identification, collection, acquisition, and preservation of digital evidence in a manner that maintains its integrity, authenticity, and reliability for use in criminal investigations and legal proceedings.",
+      "key_principles": [
+        "Relevance: Only relevant evidence should be collected",
+        "Reliability: Evidence must be reliable, which requires documented methodology",
+        "Sufficiency: Sufficient evidence must be collected to support the investigation",
+        "Auditability: The handling of evidence must be auditable (documented)"
+      ],
+      "roles_defined": {
+        "dfpm": "Digital Forensics First Responder (DFFR) — First person on the scene who handles potential digital evidence",
+        "dfs": "Digital Forensics Specialist (DFS) — Expert who examines and analyzes digital evidence"
+      },
+      "acquisition_methods": [
+        "Static acquisition — complete bit-for-bit copy of storage media (preferred)",
+        "Live acquisition — collection from running system (necessary when encryption or volatile data at stake)",
+        "Network acquisition — collection of data from network infrastructure"
+      ],
+      "documentation_requirements": [
+        "Chain of custody documentation",
+        "Description of the digital evidence",
+        "Conditions under which evidence was identified, collected, and preserved",
+        "Identification of personnel handling evidence",
+        "Date, time, and location of collection",
+        "Hash values calculated at time of collection"
+      ],
+      "relevance_to_courts": "ISO 27037 is an internationally recognized standard. Compliance demonstrates that digital forensic procedures meet global best practices, supporting admissibility in both domestic and international cases."
+    },
+    {
+      "id": "DOJ_CART",
+      "standard": "DOJ/FBI CART Standards",
+      "title": "Department of Justice / FBI Computer Analysis and Response Team (CART) Standards",
+      "issuing_body": "Federal Bureau of Investigation (FBI) / Department of Justice (DOJ)",
+      "description": "The FBI Computer Analysis and Response Team (CART) established internal standards for federal digital forensic investigations. These standards have become the de facto baseline for federal law enforcement digital forensics.",
+      "report_components": [
+        "Case Number and Examiner Information",
+        "Chain of Custody Documentation",
+        "Evidence Description (make, model, serial number, storage capacity)",
+        "Hash Values (MD5 and SHA-1/SHA-256)",
+        "Forensic Acquisition Details (tool used, acquisition method, date/time)",
+        "Examination Methodology",
+        "Findings (with supporting evidence)",
+        "Conclusion",
+        "Attachments (hash reports, timeline exports, raw data)"
+      ],
+      "acquisition_standards": {
+        "write_blocker": "Hardware or software write blocker required for all acquisitions of non-volatile storage",
+        "hash_verification": "MD5 and SHA-256 hash values must be calculated at acquisition and verified before examination",
+        "documentation": "All steps must be documented in real-time during examination",
+        "chain_of_custody": "Continuous documented custody from seizure to courtroom"
+      },
+      "examiner_qualifications": [
+        "Completion of FBI CART certified training curriculum",
+        "Demonstrated proficiency in forensic tools (EnCase, FTK)",
+        "Annual recertification requirements",
+        "Peer review of casework"
+      ],
+      "relevance_to_courts": "FBI CART standards are considered the gold standard for federal digital forensic examinations. Reports prepared following CART methodology are generally well-received in federal courts."
+    },
+    {
+      "id": "ACPO",
+      "standard": "ACPO Good Practice Guide",
+      "title": "ACPO Good Practice Guide for Digital Evidence (UK, widely referenced in US practice)",
+      "issuing_body": "Association of Chief Police Officers (ACPO), United Kingdom",
+      "year": "2012",
+      "description": "While a UK document, the ACPO four principles of digital evidence are internationally recognized and widely cited in US forensic practice and academic literature.",
+      "four_principles": [
+        {
+          "principle": 1,
+          "text": "No action taken by law enforcement agencies, persons employed within those agencies or their agents should change data which may subsequently be relied upon in court.",
+          "application": "Use write blockers; create forensic images; never examine original media"
+        },
+        {
+          "principle": 2,
+          "text": "In circumstances where a person finds it necessary to access original data, that person must be competent to do so and be able to give evidence explaining the relevance and the implications of their actions.",
+          "application": "Only trained and qualified examiners should access original evidence; all actions must be documented and justified"
+        },
+        {
+          "principle": 3,
+          "text": "An audit trail or other record of all processes applied to digital evidence should be created and preserved. An independent third party should be able to examine those processes and achieve the same result.",
+          "application": "Complete documentation of all examination steps; reproducibility is required"
+        },
+        {
+          "principle": 4,
+          "text": "The person in charge of the investigation has overall responsibility for ensuring that the law and these principles are adhered to.",
+          "application": "The supervising examiner/case agent bears ultimate responsibility for evidence integrity"
+        }
+      ],
+      "relevance_to_courts": "The ACPO principles are widely cited in academic forensic literature and expert testimony. Adherence demonstrates commitment to universally accepted forensic practice principles."
+    },
+    {
+      "id": "RFC_3227",
+      "standard": "RFC 3227",
+      "title": "Guidelines for Evidence Collection and Archiving",
+      "issuing_body": "Internet Engineering Task Force (IETF)",
+      "year": "2002",
+      "url": "https://www.ietf.org/rfc/rfc3227.txt",
+      "description": "IETF RFC 3227 provides guidelines for collecting and archiving digital evidence from networked systems. Defines the order of volatility for evidence collection — a fundamental principle of live system forensics.",
+      "order_of_volatility": [
+        "Registers, cache",
+        "Routing table, ARP cache, process table, kernel statistics, memory",
+        "Temporary file systems",
+        "Disk",
+        "Remote logging and monitoring data that is relevant to the system in question",
+        "Physical configuration, network topology",
+        "Archival media"
+      ],
+      "collection_principles": [
+        "Capture the most volatile data first",
+        "Minimize changes to the system being examined",
+        "Never trust programs on the compromised system",
+        "Don't shut down the system before capturing RAM if possible",
+        "Note your actions"
+      ],
+      "relevance_to_courts": "RFC 3227 is widely cited in expert testimony regarding the proper order and method for collecting digital evidence from live systems."
+    }
+  ]
+}

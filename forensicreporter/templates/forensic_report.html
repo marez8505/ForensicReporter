@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensic Examination Report — {{ case.case_number }}</title>
+<style>
+  :root {
+    --navy: #0d1b2e;
+    --navy-mid: #1a2f4e;
+    --blue: #1e4080;
+    --accent: #c8102e;
+    --gold: #b8860b;
+    --text: #1a1a1a;
+    --muted: #555;
+    --border: #c0c0c0;
+    --bg-light: #f5f7fa;
+    --bg-code: #eef2f7;
+    --critical: #dc2626;
+    --high: #ea580c;
+    --medium: #ca8a04;
+    --low: #2563eb;
+    --info: #6b7280;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 11pt;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.6;
+  }
+  @media print {
+    body { font-size: 10pt; }
+    .no-print { display: none !important; }
+    .page-break { page-break-after: always; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  /* ── Cover Page ───────────────────────────────────────────────── */
+  .cover-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2in 1.25in;
+    text-align: center;
+    border-bottom: 6px solid var(--accent);
+    page-break-after: always;
+  }
+  .cover-seal {
+    width: 100px; height: 100px;
+    border: 4px solid var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    background: var(--navy);
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    font-family: Arial, sans-serif;
+  }
+  .cover-agency {
+    font-size: 13pt;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .cover-classification {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 16px;
+    margin-bottom: 2rem;
+  }
+  .cover-title {
+    font-size: 22pt;
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    color: var(--blue);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .cover-table {
+    width: 100%;
+    max-width: 480px;
+    border-collapse: collapse;
+    margin: 0 auto 2rem;
+    text-align: left;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+  }
+  .cover-table td {
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cover-table td:first-child {
+    font-weight: 600;
+    color: var(--muted);
+    width: 40%;
+    text-transform: uppercase;
+    font-size: 8pt;
+    letter-spacing: 1px;
+  }
+  .cover-footer {
+    margin-top: 2rem;
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  /* ── Layout ────────────────────────────────────────────────────── */
+  .report-body { max-width: 8.5in; margin: 0 auto; padding: 0.75in 1in; }
+  .section { margin-bottom: 2rem; }
+
+  /* ── Headers ──────────────────────────────────────────────────── */
+  .section-heading {
+    font-family: Arial, sans-serif;
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 3px solid var(--blue);
+    padding-bottom: 4px;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+  }
+  .subsection-heading {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--navy-mid);
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
+  }
+
+  /* ── TOC ───────────────────────────────────────────────────────── */
+  .toc { list-style: none; padding: 0; }
+  .toc li { padding: 4px 0; border-bottom: 1px dotted var(--border); }
+  .toc li a { text-decoration: none; color: var(--text); font-family: Arial, sans-serif; font-size: 10pt; }
+  .toc li .toc-num { color: var(--blue); font-weight: 600; margin-right: 8px; }
+
+  /* ── Tables ──────────────────────────────────────────────────── */
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 10pt; font-family: Arial, sans-serif; }
+  th { background: var(--navy); color: #fff; padding: 7px 10px; text-align: left; font-size: 8.5pt; letter-spacing: 0.5px; text-transform: uppercase; }
+  td { padding: 6px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg-light); }
+  .table-caption { font-size: 8.5pt; color: var(--muted); font-style: italic; margin-top: -0.5rem; margin-bottom: 0.5rem; }
+
+  /* ── Severity badges ─────────────────────────────────────────── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .badge-critical { background: var(--critical); }
+  .badge-high     { background: var(--high); }
+  .badge-medium   { background: var(--medium); }
+  .badge-low      { background: var(--low); }
+  .badge-info     { background: var(--info); }
+
+  /* ── Finding cards ────────────────────────────────────────────── */
+  .finding-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .finding-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border);
+  }
+  .finding-id { font-family: monospace; font-size: 9pt; color: var(--muted); }
+  .finding-title { font-weight: 700; font-family: Arial, sans-serif; font-size: 10.5pt; flex: 1; }
+  .finding-body { padding: 10px 14px; }
+  .finding-body p { margin-bottom: 0.6rem; font-size: 10.5pt; }
+  .finding-meta { font-size: 9pt; color: var(--muted); font-family: Arial, sans-serif; }
+  .finding-section-label {
+    font-family: Arial, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+  .finding-legal-refs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .legal-tag {
+    font-family: monospace;
+    font-size: 8.5pt;
+    background: #e0e7ff;
+    color: #1e3a8a;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  /* ── Timeline ─────────────────────────────────────────────────── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-event { position: relative; margin-bottom: 1.5rem; }
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .timeline-dt {
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .timeline-title { font-weight: 700; font-family: Arial, sans-serif; font-size: 10.5pt; color: var(--navy); }
+  .timeline-desc { font-size: 10pt; color: var(--text); margin-top: 3px; }
+  .timeline-meta { font-size: 8.5pt; color: var(--muted); font-family: Arial, sans-serif; margin-top: 4px; }
+
+  /* ── Evidence table ───────────────────────────────────────────── */
+  .hash-cell { font-family: monospace; font-size: 8.5pt; word-break: break-all; }
+  .verified-yes { color: #16a34a; font-weight: 700; }
+  .verified-no  { color: var(--accent); font-weight: 700; }
+
+  /* ── Header / Footer ──────────────────────────────────────────── */
+  .report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 1in;
+    border-bottom: 2px solid var(--navy);
+    font-family: Arial, sans-serif;
+    font-size: 8.5pt;
+    color: var(--muted);
+    background: var(--bg-light);
+  }
+  .report-header .header-case { font-weight: 700; color: var(--navy); }
+  .report-header .header-class { color: var(--accent); font-weight: 700; }
+  .report-footer {
+    margin-top: 3rem;
+    padding: 0.5rem 0;
+    border-top: 2px solid var(--navy);
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ── Highlight boxes ──────────────────────────────────────────── */
+  .callout {
+    border-left: 4px solid var(--blue);
+    background: #eff6ff;
+    padding: 10px 14px;
+    margin: 1rem 0;
+    border-radius: 0 4px 4px 0;
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+  }
+  .callout-warning {
+    border-left-color: var(--accent);
+    background: #fff1f1;
+  }
+
+  /* ── Signature block ──────────────────────────────────────────── */
+  .sig-block {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .sig-line { border-top: 1px solid var(--text); margin-top: 2rem; padding-top: 4px; font-family: Arial, sans-serif; font-size: 9pt; color: var(--muted); }
+
+  /* ── CoC Table ────────────────────────────────────────────────── */
+  .coc-table td:first-child { font-weight: 600; color: var(--muted); font-size: 8.5pt; }
+
+  /* ── Page number hint ─────────────────────────────────────────── */
+  .appendix-section { margin-top: 1.5rem; }
+  .appendix-heading {
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  pre, code {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+    background: var(--bg-code);
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  pre { padding: 10px; overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ COVER PAGE ═════════════════════════════════════ -->
+<div class="cover-page">
+  <div class="cover-seal">FR</div>
+  <div class="cover-agency">{{ case.agency }}</div>
+  <div class="cover-classification">{{ case.classification }}</div>
+  <div class="cover-title">Digital Forensic Examination Report</div>
+  <div class="cover-subtitle">{{ case.case_name }}</div>
+
+  <table class="cover-table">
+    <tr><td>Case Number</td><td><strong>{{ case.case_number }}</strong></td></tr>
+    <tr><td>Case ID</td><td>{{ case.case_id }}</td></tr>
+    <tr><td>Examiner</td><td>{{ case.examiner_name }}, {{ case.examiner_title }}</td></tr>
+    <tr><td>Agency</td><td>{{ case.agency }}</td></tr>
+    <tr><td>Legal Authority</td><td>{{ case.legal_authority }}{% if case.authority_number %} — {{ case.authority_number }}{% endif %}</td></tr>
+    <tr><td>Date Received</td><td>{{ case.date_received }}</td></tr>
+    <tr><td>Report Date</td><td>{{ report_date }}</td></tr>
+    <tr><td>Report Type</td><td>Digital Forensic Examination Report</td></tr>
+  </table>
+
+  <div class="cover-footer">
+    This document contains the results of a forensic examination conducted by {{ case.agency }}.<br>
+    Handle in accordance with classification level: <strong>{{ case.classification }}</strong><br>
+    Report generated by ForensicReporter v1.0 — Compliant with DOJ/FBI CART Standards<br>
+    Follows NIST SP 800-86, SWGDE Best Practices, ISO/IEC 27037:2012
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ REPORT HEADER ══════════════════════════════════════ -->
+<div class="report-header">
+  <span class="header-case">{{ case.case_number }} — {{ case.case_name }}</span>
+  <span>DIGITAL FORENSIC EXAMINATION REPORT</span>
+  <span class="header-class">{{ case.classification }}</span>
+</div>
+
+<div class="report-body">
+
+  <!-- ── 1. TABLE OF CONTENTS ──────────────────────────────────── -->
+  <section class="section" id="toc">
+    <h2 class="section-heading">Table of Contents</h2>
+    <ol class="toc">
+      <li><a href="#authorization"><span class="toc-num">1.</span>Authorization and Legal Authority</a></li>
+      <li><a href="#executive-summary"><span class="toc-num">2.</span>Executive Summary</a></li>
+      <li><a href="#scope"><span class="toc-num">3.</span>Scope and Objectives</a></li>
+      <li><a href="#tools"><span class="toc-num">4.</span>Equipment and Tools Used</a></li>
+      <li><a href="#evidence-received"><span class="toc-num">5.</span>Evidence Received</a></li>
+      <li><a href="#methodology"><span class="toc-num">6.</span>Examination Process and Methodology</a></li>
+      <li><a href="#findings"><span class="toc-num">7.</span>Findings</a></li>
+      <li><a href="#timeline"><span class="toc-num">8.</span>Timeline of Events</a></li>
+      <li><a href="#conclusions"><span class="toc-num">9.</span>Conclusions</a></li>
+      <li><a href="#appendix-hashes"><span class="toc-num">A.</span>Appendix A — Hash Values and Evidence Integrity</a></li>
+      <li><a href="#appendix-legal"><span class="toc-num">B.</span>Appendix B — Legal References</a></li>
+    </ol>
+  </section>
+
+  <!-- ── 2. AUTHORIZATION ──────────────────────────────────────── -->
+  <section class="section" id="authorization">
+    <h2 class="section-heading">1. Authorization and Legal Authority</h2>
+    <table>
+      <tr><th>Authorization Element</th><th>Details</th></tr>
+      <tr><td>Legal Authority</td><td>{{ case.legal_authority }}</td></tr>
+      <tr><td>Authority Reference</td><td>{{ case.authority_number }}</td></tr>
+      <tr><td>Authorizing Official</td><td>{{ case.authorizing_official }}</td></tr>
+      <tr><td>Examining Agency</td><td>{{ case.agency }}</td></tr>
+      <tr><td>Requesting Agency</td><td>{{ case.requesting_agency or 'Same as examining agency' }}</td></tr>
+      <tr><td>Assigned Examiner</td><td>{{ case.examiner_name }}, {{ case.examiner_title }}</td></tr>
+      <tr><td>Date Examination Authorized</td><td>{{ case.date_received }}</td></tr>
+    </table>
+    <div class="callout">
+      <strong>Notice:</strong> This examination was conducted under lawful authority as specified above.
+      All evidence handling procedures comply with NIST SP 800-86, SWGDE Best Practices, and
+      applicable federal chain of custody requirements.
+    </div>
+  </section>
+
+  <!-- ── 3. EXECUTIVE SUMMARY ──────────────────────────────────── -->
+  <section class="section" id="executive-summary">
+    <h2 class="section-heading">2. Executive Summary</h2>
+    {% if case.executive_summary %}
+    <p>{{ case.executive_summary }}</p>
+    {% else %}
+    <p>This report documents the results of a digital forensic examination conducted in Case
+    {{ case.case_number }}, <em>{{ case.case_name }}</em>. The examination was authorized under
+    {{ case.legal_authority }} and conducted by {{ case.examiner_name }} of {{ case.agency }}.</p>
+    <p>A total of <strong>{{ evidence_items | length }}</strong> evidence item(s) were examined, yielding
+    <strong>{{ findings | length }}</strong> forensic finding(s){% if critical_count %}, including
+    <strong>{{ critical_count }}</strong> critical finding(s){% endif %}. Key findings and the investigation
+    timeline are detailed in this report.</p>
+    {% endif %}
+
+    <h3 class="subsection-heading">Findings Summary</h3>
+    <table>
+      <tr>
+        <th>Severity</th><th>Count</th><th>Description</th>
+      </tr>
+      {% for sev, count, desc in severity_summary %}
+      <tr>
+        <td><span class="badge badge-{{ sev }}">{{ sev | upper }}</span></td>
+        <td>{{ count }}</td>
+        <td>{{ desc }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  <!-- ── 4. SCOPE AND OBJECTIVES ───────────────────────────────── -->
+  <section class="section" id="scope">
+    <h2 class="section-heading">3. Scope and Objectives</h2>
+    <h3 class="subsection-heading">3.1 Scope of Examination</h3>
+    <p>{{ case.scope or 'The scope of this examination was defined by the authorizing legal instrument referenced in Section 1.' }}</p>
+    {% if case.objectives %}
+    <h3 class="subsection-heading">3.2 Examination Objectives</h3>
+    <ol>
+      {% for obj in case.objectives %}
+      <li>{{ obj }}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    <p><strong>Case Type:</strong> {{ case.case_type }}<br>
+    <strong>Priority:</strong> {{ case.priority }}<br>
+    <strong>Date Received:</strong> {{ case.date_received }}<br>
+    <strong>Examination Period:</strong> {{ case.date_opened }} — {{ case.date_closed or 'Ongoing' }}</p>
+  </section>
+
+  <!-- ── 5. TOOLS USED ─────────────────────────────────────────── -->
+  <section class="section" id="tools">
+    <h2 class="section-heading">4. Equipment and Forensic Tools Used</h2>
+    {% if case.tools %}
+    <table>
+      <tr><th>Tool / Software</th><th>Version</th><th>Vendor</th><th>Purpose</th></tr>
+      {% for tool in case.tools %}
+      <tr>
+        <td><strong>{{ tool.tool_name }}</strong></td>
+        <td>{{ tool.version }}</td>
+        <td>{{ tool.vendor }}</td>
+        <td>{{ tool.purpose }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <p class="table-caption">All forensic tools are validated per NIST and SWGDE requirements. Tool validation
+    documentation is available upon request.</p>
+    {% else %}
+    <p>No tools were recorded for this examination. Examiners should document all tools used per
+    SWGDE Best Practices and DOJ/FBI CART standards.</p>
+    {% endif %}
+  </section>
+
+  <!-- ── 6. EVIDENCE RECEIVED ──────────────────────────────────── -->
+  <section class="section" id="evidence-received">
+    <h2 class="section-heading">5. Evidence Received</h2>
+    {% if evidence_items %}
+    <table>
+      <tr><th>#</th><th>Item</th><th>Type</th><th>Description</th><th>Hash (SHA-256)</th><th>Status</th></tr>
+      {% for ev in evidence_items %}
+      <tr>
+        <td>{{ ev.item_number }}</td>
+        <td>
+          {% if ev.make %}{{ ev.make }} {{ ev.model }}<br>{% endif %}
+          {% if ev.serial_number %}<small>S/N: {{ ev.serial_number }}</small>{% endif %}
+        </td>
+        <td>{{ ev.evidence_type }}</td>
+        <td>{{ ev.description }}</td>
+        <td class="hash-cell">{{ ev.hash_sha256 or '—' }}</td>
+        <td>{{ ev.custody_status }}{% if ev.hash_verified %}<br><span class="verified-yes">✓ Verified</span>{% else %}<br><span class="verified-no">⚠ Unverified</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <p class="table-caption">Hash values calculated at time of acquisition. Verification status indicates
+    hash recalculation confirmed integrity prior to examination.</p>
+    {% else %}
+    <p>No evidence items have been recorded for this case.</p>
+    {% endif %}
+  </section>
+
+  <!-- ── 7. METHODOLOGY ────────────────────────────────────────── -->
+  <section class="section" id="methodology">
+    <h2 class="section-heading">6. Examination Process and Methodology</h2>
+    {% if case.methodology %}
+    <p>{{ case.methodology }}</p>
+    {% else %}
+    <p>The forensic examination was conducted in accordance with NIST SP 800-86 <em>Guide to
+    Integrating Forensic Techniques into Incident Response</em>, SWGDE Best Practices for Computer
+    Forensics, and applicable DOJ/FBI CART examination standards.</p>
+    <p>The following general methodology was employed:</p>
+    {% endif %}
+
+    <h3 class="subsection-heading">Standard Examination Phases</h3>
+    <ol>
+      <li><strong>Evidence Receipt and Documentation</strong> — Each evidence item was received, documented
+      with complete physical descriptions, and assigned a unique evidence number. Cryptographic hash values
+      (MD5 and SHA-256) were calculated and recorded at the time of receipt.</li>
+      <li><strong>Forensic Acquisition</strong> — Forensic images (bit-for-bit copies) were created from all
+      storage media using hardware write blockers to prevent any modification to original evidence. Image
+      integrity was verified by comparing hash values calculated at acquisition.</li>
+      <li><strong>Examination</strong> — Forensic images were examined using the tools listed in Section 4.
+      Examination was performed on forensic copies; original evidence was not modified.</li>
+      <li><strong>Analysis</strong> — Recovered artifacts were analyzed to establish facts, identify relevant
+      evidence, reconstruct events, and draw forensic conclusions.</li>
+      <li><strong>Documentation and Reporting</strong> — All findings were documented with supporting
+      technical details, evidence references, and legal implications. This report was prepared following
+      DOJ/FBI CART reporting standards.</li>
+    </ol>
+  </section>
+
+  <!-- ── 8. FINDINGS ───────────────────────────────────────────── -->
+  <section class="section" id="findings">
+    <h2 class="section-heading">7. Findings</h2>
+    {% if findings %}
+    {% for f in findings %}
+    <div class="finding-card">
+      <div class="finding-header">
+        <span class="badge badge-{{ f.severity }}">{{ f.severity | upper }}</span>
+        <span class="finding-title">{{ f.title }}</span>
+        <span class="finding-id">{{ f.finding_id }}</span>
+      </div>
+      <div class="finding-body">
+        {% if f.description %}
+        <p>{{ f.description }}</p>
+        {% endif %}
+        {% if f.technical_details %}
+        <div class="finding-section-label">Technical Details</div>
+        <p>{{ f.technical_details }}</p>
+        {% endif %}
+        {% if f.significance %}
+        <div class="finding-section-label">Forensic Significance</div>
+        <p>{{ f.significance }}</p>
+        {% endif %}
+        {% if f.legal_implications %}
+        <div class="finding-section-label">Legal Implications</div>
+        <p>{{ f.legal_implications }}</p>
+        {% endif %}
+        {% if f.evidence_ids %}
+        <div class="finding-section-label">Supporting Evidence</div>
+        <div class="finding-legal-refs">
+          {% for eid in f.evidence_ids %}
+          <span class="legal-tag">{{ eid }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if f.legal_references %}
+        <div class="finding-section-label">Legal References</div>
+        <div class="finding-legal-refs">
+          {% for ref in f.legal_references %}
+          <span class="legal-tag">{{ ref }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if f.recommendations %}
+        <div class="finding-section-label">Recommendations</div>
+        <p>{{ f.recommendations }}</p>
+        {% endif %}
+        <div class="finding-meta">
+          Analyst: {{ f.analyst }} &nbsp;|&nbsp; Date: {{ f.analysis_date }}
+          {% if f.category %} &nbsp;|&nbsp; Category: {{ f.category }}{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No findings have been documented for this case.</p>
+    {% endif %}
+  </section>
+
+  <!-- ── 9. TIMELINE ───────────────────────────────────────────── -->
+  <section class="section" id="timeline">
+    <h2 class="section-heading">8. Timeline of Events</h2>
+    {% if timeline_events %}
+    <p>The following timeline represents the chronological reconstruction of events based on digital
+    artifacts recovered during the examination. Events are listed in ascending chronological order.</p>
+    <div class="timeline">
+      {% for evt in timeline_events %}
+      <div class="timeline-event">
+        <div class="timeline-dot"></div>
+        <div class="timeline-dt">{{ evt.event_datetime }} &nbsp;&nbsp; [{{ evt.event_type }}] &nbsp;&nbsp; Confidence: {{ evt.confidence }}</div>
+        <div class="timeline-title">{{ evt.event_title }}</div>
+        {% if evt.description %}
+        <div class="timeline-desc">{{ evt.description }}</div>
+        {% endif %}
+        <div class="timeline-meta">
+          {% if evt.actor %}Actor: <strong>{{ evt.actor }}</strong> &nbsp;|&nbsp; {% endif %}
+          {% if evt.artifact %}Artifact: <code>{{ evt.artifact }}</code> &nbsp;|&nbsp; {% endif %}
+          {% if evt.source %}Source: {{ evt.source }}{% endif %}
+          {% if evt.evidence_ids %}
+            &nbsp;|&nbsp; Evidence: {% for eid in evt.evidence_ids %}<span class="legal-tag">{{ eid }}</span> {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>No timeline events have been recorded for this case.</p>
+    {% endif %}
+  </section>
+
+  <!-- ── 10. CONCLUSIONS ───────────────────────────────────────── -->
+  <section class="section" id="conclusions">
+    <h2 class="section-heading">9. Conclusions</h2>
+    {% if case.conclusions %}
+    <p>{{ case.conclusions }}</p>
+    {% else %}
+    <p>Based on the forensic examination of the evidence items described in this report, the following
+    conclusions have been reached. All conclusions are based solely on the digital evidence examined
+    and are offered to a reasonable degree of forensic certainty.</p>
+    <div class="callout">
+      Conclusions are pending. This section should be completed upon conclusion of the examination
+      and review by the supervising examiner.
+    </div>
+    {% endif %}
+
+    <div class="sig-block">
+      <div>
+        <div class="sig-line">
+          {{ case.examiner_name }}<br>
+          {{ case.examiner_title }}<br>
+          {{ case.agency }}<br>
+          Report Date: {{ report_date }}
+        </div>
+      </div>
+      <div>
+        <div class="sig-line">
+          Reviewing Supervisor<br>
+          <br>
+          {{ case.agency }}<br>
+          Date: ______________________
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ APPENDICES ════════════════════════════ -->
+  <div class="page-break"></div>
+
+  <!-- ── APPENDIX A: HASH VALUES ───────────────────────────────── -->
+  <section class="section" id="appendix-hashes">
+    <h2 class="section-heading">Appendix A — Hash Values and Evidence Integrity</h2>
+    <p>The following hash values were calculated for all evidence items at the time of acquisition.
+    Hash verification confirms that forensic images are identical bit-for-bit to the original
+    evidence and have not been altered. Per FRE 901 and FRE 1001-1003, hash-verified forensic
+    images are treated as originals for evidentiary purposes.</p>
+    {% if evidence_items %}
+    <table>
+      <tr><th>Item #</th><th>Description</th><th>MD5</th><th>SHA-256</th><th>Verified</th></tr>
+      {% for ev in evidence_items %}
+      <tr>
+        <td>{{ ev.item_number }}</td>
+        <td>{{ ev.description }}</td>
+        <td class="hash-cell">{{ ev.hash_md5 or '—' }}</td>
+        <td class="hash-cell">{{ ev.hash_sha256 or '—' }}</td>
+        <td>{% if ev.hash_verified %}<span class="verified-yes">VERIFIED</span>{% else %}<span class="verified-no">PENDING</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </section>
+
+  <!-- ── APPENDIX B: LEGAL REFERENCES ─────────────────────────── -->
+  <section class="section" id="appendix-legal">
+    <h2 class="section-heading">Appendix B — Legal References</h2>
+    <p>The following federal statutes, rules of evidence, and case precedents are referenced in
+    this forensic examination report.</p>
+    {% if legal_appendix %}
+    {% for cite in legal_appendix %}
+    <div class="appendix-section">
+      <div class="appendix-heading">{{ cite.display_citation }} — {{ cite.title }}</div>
+      <p style="font-size:10pt;">{{ cite.summary[:300] }}{% if cite.summary | length > 300 %}…{% endif %}</p>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>No legal citations have been recorded for this case.</p>
+    {% endif %}
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════ REPORT FOOTER ══════════════════════════════════════ -->
+<div class="report-footer" style="padding: 0.5rem 1in;">
+  <span>Case: {{ case.case_number }} — {{ case.case_name }}</span>
+  <span>{{ case.classification }}</span>
+  <span>Generated: {{ report_date }} | ForensicReporter v1.0</span>
+</div>
+
+</body>
+</html>

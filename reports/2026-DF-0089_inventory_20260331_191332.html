@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Evidence Inventory — 2026-DF-0089</title>
+<style>
+  :root { --navy: #0d1b2e; --blue: #1e4080; --accent: #c8102e; --text: #1a1a1a; --muted: #555; --border: #c0c0c0; --bg: #f5f7fa; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: var(--text); background: #fff; line-height: 1.5; }
+  @media print { body { font-size: 9pt; } }
+  .header { background: var(--navy); color: #fff; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .header-title { font-size: 14pt; font-weight: 700; }
+  .header-sub { font-size: 9pt; opacity: 0.7; }
+  .header-class { font-size: 9pt; font-weight: 700; letter-spacing: 2px; }
+  .body { padding: 1.5rem; }
+  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  .meta-table td { padding: 5px 10px; border: 1px solid var(--border); font-size: 9.5pt; }
+  .meta-table td:first-child { background: var(--bg); font-weight: 600; width: 20%; }
+  h2 { font-size: 12pt; color: var(--navy); border-bottom: 2px solid var(--blue); padding-bottom: 4px; margin: 1.5rem 0 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 9pt; }
+  th { background: var(--navy); color: #fff; padding: 6px 8px; text-align: left; font-size: 8pt; letter-spacing: 0.5px; text-transform: uppercase; }
+  td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+  .hash { font-family: monospace; font-size: 8pt; word-break: break-all; }
+  .verified { color: #16a34a; font-weight: 700; }
+  .unverified { color: var(--accent); font-weight: 700; }
+  .coc-section { margin-top: 0.75rem; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; page-break-inside: avoid; }
+  .coc-title { font-weight: 700; font-size: 9.5pt; color: var(--navy); margin-bottom: 0.5rem; }
+  .coc-row { display: grid; grid-template-columns: 140px 1fr; gap: 4px; margin-bottom: 3px; font-size: 9pt; }
+  .coc-label { color: var(--muted); font-weight: 600; }
+  .evidence-block { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 1.5rem; overflow: hidden; page-break-inside: avoid; }
+  .evidence-block-header { display: grid; grid-template-columns: 100px 1fr auto; align-items: center; gap: 1rem; padding: 8px 12px; background: var(--navy); color: #fff; }
+  .ev-num { font-size: 11pt; font-weight: 700; }
+  .ev-type { font-size: 8pt; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+  .evidence-block-body { padding: 12px; }
+  .ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2rem; margin-bottom: 0.75rem; }
+  .ev-field-label { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .ev-field-value { font-size: 10pt; }
+  .footer { border-top: 2px solid var(--navy); padding: 0.5rem 1.5rem; font-size: 8pt; color: var(--muted); display: flex; justify-content: space-between; margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">Evidence Inventory &amp; Chain of Custody</div>
+    <div class="header-sub">2026-DF-0089 — Operation Phantom Wire</div>
+  </div>
+  <div class="header-class">UNCLASSIFIED // FOR OFFICIAL USE ONLY</div>
+</div>
+
+<div class="body">
+  <table class="meta-table">
+    <tr><td>Case Number</td><td>2026-DF-0089</td><td>Examiner</td><td>Edward Marez</td></tr>
+    <tr><td>Case Name</td><td>Operation Phantom Wire</td><td>Agency</td><td>FBI CART — Cyber Division</td></tr>
+    <tr><td>Legal Authority</td><td>Search Warrant</td><td>Report Date</td><td>2026-03-31</td></tr>
+    <tr><td>Authority Number</td><td>2026-SW-1234</td><td>Total Items</td><td><strong>4</strong></td></tr>
+  </table>
+
+  <!-- ── INVENTORY SUMMARY TABLE ──────────────────────────────── -->
+  <h2>Inventory Summary</h2>
+  <table>
+    <tr><th>#</th><th>Item Number</th><th>Description</th><th>Type</th><th>Status</th><th>Hash Verified</th></tr>
+    
+    <tr>
+      <td>1</td>
+      <td><strong>EV-001</strong><br><span style="font-size:8pt;color:var(--muted);">EV-48FFE4E3</span></td>
+      <td>Dell Latitude 7520 Laptop — Company-issued, subject&#39;s primary workstation</td>
+      <td>DISK_IMAGE</td>
+      <td>IN_EXAMINATION</td>
+      <td><span class="verified">✓ VERIFIED</span></td>
+    </tr>
+    
+    <tr>
+      <td>2</td>
+      <td><strong>EV-002</strong><br><span style="font-size:8pt;color:var(--muted);">EV-422A3421</span></td>
+      <td>Seagate Expansion 2TB External HDD — Personal device found in subject&#39;s desk</td>
+      <td>DISK_IMAGE</td>
+      <td>RECEIVED</td>
+      <td><span class="verified">✓ VERIFIED</span></td>
+    </tr>
+    
+    <tr>
+      <td>3</td>
+      <td><strong>EV-003</strong><br><span style="font-size:8pt;color:var(--muted);">EV-FC7EEA37</span></td>
+      <td>Corporate Email Archive — Microsoft 365 mailbox export (PST format)</td>
+      <td>EMAIL_ARCHIVE</td>
+      <td>RECEIVED</td>
+      <td><span class="unverified">⚠ PENDING</span></td>
+    </tr>
+    
+    <tr>
+      <td>4</td>
+      <td><strong>EV-004</strong><br><span style="font-size:8pt;color:var(--muted);">EV-72896C06</span></td>
+      <td>OneDrive Business Cloud Storage — Subject&#39;s corporate cloud account</td>
+      <td>CLOUD_STORAGE</td>
+      <td>RECEIVED</td>
+      <td><span class="unverified">⚠ PENDING</span></td>
+    </tr>
+    
+  </table>
+
+  <!-- ── DETAILED EVIDENCE RECORDS ────────────────────────────── -->
+  <h2>Detailed Evidence Records with Chain of Custody</h2>
+
+  
+  <div class="evidence-block">
+    <div class="evidence-block-header">
+      <div>
+        <div class="ev-num">EV-001</div>
+        <div class="ev-type">DISK_IMAGE</div>
+      </div>
+      <div style="font-size:10.5pt; font-weight:600;">Dell Latitude 7520 Laptop — Company-issued, subject&#39;s primary workstation</div>
+      <div style="font-size:9pt; opacity:0.7;">IN_EXAMINATION</div>
+    </div>
+    <div class="evidence-block-body">
+      <div class="ev-grid">
+        
+        <div><div class="ev-field-label">Make / Model</div><div class="ev-field-value">Dell Latitude 7520</div></div>
+        
+        
+        <div><div class="ev-field-label">Serial Number</div><div class="ev-field-value">SVC7520-NSTAR-0042</div></div>
+        
+        
+        <div><div class="ev-field-label">Capacity</div><div class="ev-field-value">512 GB NVMe SSD</div></div>
+        
+        
+        
+        <div><div class="ev-field-label">Acquisition Tool</div><div class="ev-field-value">FTK Imager 4.7.3.81</div></div>
+        
+        
+        <div><div class="ev-field-label">Acquisition Method</div><div class="ev-field-value">STATIC</div></div>
+        
+        
+        <div><div class="ev-field-label">Received From</div><div class="ev-field-value">Detective Sgt. Maria Gonzalez, NovaStar Technologies Security</div></div>
+        
+        
+        <div><div class="ev-field-label">Current Location</div><div class="ev-field-value">FBI CART Evidence Storage — Bay 4, Bin 2026-042</div></div>
+        
+        <div><div class="ev-field-label">Date Received</div><div class="ev-field-value">2026-03-31T19:13:32Z</div></div>
+      </div>
+
+      <!-- Hashes -->
+      <div style="margin-top:0.75rem;">
+        <div class="ev-field-label">Hash Values</div>
+        
+        <div style="margin-top:3px;"><strong>MD5:</strong> <span class="hash">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</span></div>
+        
+        
+        
+        <div><strong>SHA-256:</strong> <span class="hash">3a7b9c2e1d4f5a8b6c0e2f4a1b3d5e7c9a2b4d6e8f0a1c3e5b7d9f1a3c5e7b9</span></div>
+        
+        
+        <div style="margin-top:4px;">
+          <strong>Verification Status:</strong>
+          <span class="verified">VERIFIED</span> on 2026-03-31T19:13:32Z
+          
+        </div>
+      </div>
+
+      
+      <div style="margin-top:0.75rem;"><div class="ev-field-label">Notes</div><div>Acquired with Tableau TD3 write blocker. Drive found encrypted with BitLocker; key obtained via Active Directory recovery per warrant.</div></div>
+      
+
+      <!-- Chain of Custody -->
+      <div class="coc-section">
+        <div class="coc-title">Chain of Custody Log (3 entries)</div>
+        
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #1 — RECEIVED
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>2026-03-31T19:13:32Z</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>Edward Marez</span></div>
+          <div class="coc-row"><span class="coc-label">Received From:</span><span>Detective Sgt. Maria Gonzalez, NovaStar Technologies Security</span></div>
+          
+          <div class="coc-row"><span class="coc-label">Location:</span><span>FBI CART Evidence Storage — Bay 4, Bin 2026-042</span></div>
+          <div class="coc-row"><span class="coc-label">Condition:</span><span>As received</span></div>
+          <div class="coc-row"><span class="coc-label">Notes:</span><span>Evidence item received and entered into inventory as EV-001.</span></div>
+        </div>
+        
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #2 — HASH_VERIFIED
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>2026-03-31T19:13:32Z</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>Edward Marez</span></div>
+          
+          
+          
+          <div class="coc-row"><span class="coc-label">Condition:</span><span>Verified intact</span></div>
+          <div class="coc-row"><span class="coc-label">Notes:</span><span>Hash verification performed using SHA-256. Integrity confirmed.</span></div>
+        </div>
+        
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #3 — EXAMINED
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>2026-03-31T19:13:32Z</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>Edward Marez</span></div>
+          
+          
+          <div class="coc-row"><span class="coc-label">Location:</span><span>FBI CART Lab — Workstation 7</span></div>
+          
+          <div class="coc-row"><span class="coc-label">Notes:</span><span>Examination commenced on forensic image. Original drive sealed in evidence bag.</span></div>
+        </div>
+        
+        
+      </div>
+
+    </div>
+  </div>
+  
+  <div class="evidence-block">
+    <div class="evidence-block-header">
+      <div>
+        <div class="ev-num">EV-002</div>
+        <div class="ev-type">DISK_IMAGE</div>
+      </div>
+      <div style="font-size:10.5pt; font-weight:600;">Seagate Expansion 2TB External HDD — Personal device found in subject&#39;s desk</div>
+      <div style="font-size:9pt; opacity:0.7;">RECEIVED</div>
+    </div>
+    <div class="evidence-block-body">
+      <div class="ev-grid">
+        
+        <div><div class="ev-field-label">Make / Model</div><div class="ev-field-value">Seagate Expansion STEA2000400</div></div>
+        
+        
+        <div><div class="ev-field-label">Serial Number</div><div class="ev-field-value">NA9M4A3Z</div></div>
+        
+        
+        <div><div class="ev-field-label">Capacity</div><div class="ev-field-value">2 TB</div></div>
+        
+        
+        
+        <div><div class="ev-field-label">Acquisition Tool</div><div class="ev-field-value">FTK Imager 4.7.3.81</div></div>
+        
+        
+        <div><div class="ev-field-label">Acquisition Method</div><div class="ev-field-value">STATIC</div></div>
+        
+        
+        <div><div class="ev-field-label">Received From</div><div class="ev-field-value">Detective Sgt. Maria Gonzalez, NovaStar Technologies Security</div></div>
+        
+        
+        <div><div class="ev-field-label">Current Location</div><div class="ev-field-value">FBI CART Evidence Storage — Bay 4, Bin 2026-043</div></div>
+        
+        <div><div class="ev-field-label">Date Received</div><div class="ev-field-value">2026-03-31T19:13:32Z</div></div>
+      </div>
+
+      <!-- Hashes -->
+      <div style="margin-top:0.75rem;">
+        <div class="ev-field-label">Hash Values</div>
+        
+        <div style="margin-top:3px;"><strong>MD5:</strong> <span class="hash">b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7</span></div>
+        
+        
+        
+        <div><strong>SHA-256:</strong> <span class="hash">5c1d3e5f7a9b1c3e5f7a9b1c3e5f7a9b1c3e5f7a9b1c3e5f7a9b1c3e5f7a9b1</span></div>
+        
+        
+        <div style="margin-top:4px;">
+          <strong>Verification Status:</strong>
+          <span class="verified">VERIFIED</span> on 2026-03-31T19:13:32Z
+          
+        </div>
+      </div>
+
+      
+      <div style="margin-top:0.75rem;"><div class="ev-field-label">Notes</div><div>Personal external drive. Contains a large quantity of files including what appear to be NovaStar proprietary source code repositories.</div></div>
+      
+
+      <!-- Chain of Custody -->
+      <div class="coc-section">
+        <div class="coc-title">Chain of Custody Log (2 entries)</div>
+        
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #1 — RECEIVED
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>2026-03-31T19:13:32Z</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>Edward Marez</span></div>
+          <div class="coc-row"><span class="coc-label">Received From:</span><span>Detective Sgt. Maria Gonzalez, NovaStar Technologies Security</span></div>
+          
+          <div class="coc-row"><span class="coc-label">Location:</span><span>FBI CART Evidence Storage — Bay 4, Bin 2026-043</span></div>
+          <div class="coc-row"><span class="coc-label">Condition:</span><span>As received</span></div>
+          <div class="coc-row"><span class="coc-label">Notes:</span><span>Evidence item received and entered into inventory as EV-002.</span></div>
+        </div>
+        
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #2 — HASH_VERIFIED
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>2026-03-31T19:13:32Z</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>Edward Marez</span></div>
+          
+          
+          
+          <div class="coc-row"><span class="coc-label">Condition:</span><span>Verified intact</span></div>
+          <div class="coc-row"><span class="coc-label">Notes:</span><span>Hash verification performed using SHA-256. Integrity confirmed.</span></div>
+        </div>
+        
+        
+      </div>
+
+    </div>
+  </div>
+  
+  <div class="evidence-block">
+    <div class="evidence-block-header">
+      <div>
+        <div class="ev-num">EV-003</div>
+        <div class="ev-type">EMAIL_ARCHIVE</div>
+      </div>
+      <div style="font-size:10.5pt; font-weight:600;">Corporate Email Archive — Microsoft 365 mailbox export (PST format)</div>
+      <div style="font-size:9pt; opacity:0.7;">RECEIVED</div>
+    </div>
+    <div class="evidence-block-body">
+      <div class="ev-grid">
+        
+        
+        
+        
+        
+        <div><div class="ev-field-label">Acquisition Tool</div><div class="ev-field-value">Magnet AXIOM Cloud 7.2</div></div>
+        
+        
+        <div><div class="ev-field-label">Acquisition Method</div><div class="ev-field-value">LOGICAL</div></div>
+        
+        
+        <div><div class="ev-field-label">Received From</div><div class="ev-field-value">NovaStar IT Department per warrant compliance</div></div>
+        
+        
+        <div><div class="ev-field-label">Current Location</div><div class="ev-field-value">FBI CART Evidence Storage — Digital, Encrypted Volume</div></div>
+        
+        <div><div class="ev-field-label">Date Received</div><div class="ev-field-value">2026-03-31T19:13:32Z</div></div>
+      </div>
+
+      <!-- Hashes -->
+      <div style="margin-top:0.75rem;">
+        <div class="ev-field-label">Hash Values</div>
+        
+        
+        
+        <div><strong>SHA-256:</strong> <span class="hash">7e9b3f5d1c7a9e3b5f7d1c9e3b7f5d1c7a9e3b5f7d1c9e3b7f5d1c7a9e3b5f7</span></div>
+        
+        
+        <div style="margin-top:4px;">
+          <strong>Verification Status:</strong>
+          <span class="unverified">NOT YET VERIFIED</span>
+        </div>
+      </div>
+
+      
+      <div style="margin-top:0.75rem;"><div class="ev-field-label">Notes</div><div>182,447 email messages spanning January 2023 through March 2026. Includes sent items, deleted items, and archived folders.</div></div>
+      
+
+      <!-- Chain of Custody -->
+      <div class="coc-section">
+        <div class="coc-title">Chain of Custody Log (1 entries)</div>
+        
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #1 — RECEIVED
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>2026-03-31T19:13:32Z</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>Edward Marez</span></div>
+          <div class="coc-row"><span class="coc-label">Received From:</span><span>NovaStar IT Department per warrant compliance</span></div>
+          
+          <div class="coc-row"><span class="coc-label">Location:</span><span>FBI CART Evidence Storage — Digital, Encrypted Volume</span></div>
+          <div class="coc-row"><span class="coc-label">Condition:</span><span>As received</span></div>
+          <div class="coc-row"><span class="coc-label">Notes:</span><span>Evidence item received and entered into inventory as EV-003.</span></div>
+        </div>
+        
+        
+      </div>
+
+    </div>
+  </div>
+  
+  <div class="evidence-block">
+    <div class="evidence-block-header">
+      <div>
+        <div class="ev-num">EV-004</div>
+        <div class="ev-type">CLOUD_STORAGE</div>
+      </div>
+      <div style="font-size:10.5pt; font-weight:600;">OneDrive Business Cloud Storage — Subject&#39;s corporate cloud account</div>
+      <div style="font-size:9pt; opacity:0.7;">RECEIVED</div>
+    </div>
+    <div class="evidence-block-body">
+      <div class="ev-grid">
+        
+        
+        
+        
+        
+        <div><div class="ev-field-label">Acquisition Tool</div><div class="ev-field-value">Magnet AXIOM Cloud 7.2</div></div>
+        
+        
+        <div><div class="ev-field-label">Acquisition Method</div><div class="ev-field-value">LOGICAL</div></div>
+        
+        
+        <div><div class="ev-field-label">Received From</div><div class="ev-field-value">Microsoft Corporation — Compliance Response per warrant</div></div>
+        
+        
+        <div><div class="ev-field-label">Current Location</div><div class="ev-field-value">FBI CART Evidence Storage — Digital, Encrypted Volume</div></div>
+        
+        <div><div class="ev-field-label">Date Received</div><div class="ev-field-value">2026-03-31T19:13:32Z</div></div>
+      </div>
+
+      <!-- Hashes -->
+      <div style="margin-top:0.75rem;">
+        <div class="ev-field-label">Hash Values</div>
+        
+        
+        
+        
+        <div style="color:var(--accent);">No hash values recorded.</div>
+        
+        <div style="margin-top:4px;">
+          <strong>Verification Status:</strong>
+          <span class="unverified">NOT YET VERIFIED</span>
+        </div>
+      </div>
+
+      
+      <div style="margin-top:0.75rem;"><div class="ev-field-label">Notes</div><div>43.7 GB of files including synced documents, source code files, and shared folder contents.</div></div>
+      
+
+      <!-- Chain of Custody -->
+      <div class="coc-section">
+        <div class="coc-title">Chain of Custody Log (1 entries)</div>
+        
+        <div style="margin-bottom:0.75rem; padding-bottom:0.5rem; border-bottom:1px solid #e2e8f0;">
+          <div style="font-weight:700; color:var(--navy); font-size:9.5pt;">
+            Entry #1 — RECEIVED
+          </div>
+          <div class="coc-row"><span class="coc-label">Date/Time:</span><span>2026-03-31T19:13:32Z</span></div>
+          <div class="coc-row"><span class="coc-label">Performed By:</span><span>Edward Marez</span></div>
+          <div class="coc-row"><span class="coc-label">Received From:</span><span>Microsoft Corporation — Compliance Response per warrant</span></div>
+          
+          <div class="coc-row"><span class="coc-label">Location:</span><span>FBI CART Evidence Storage — Digital, Encrypted Volume</span></div>
+          <div class="coc-row"><span class="coc-label">Condition:</span><span>As received</span></div>
+          <div class="coc-row"><span class="coc-label">Notes:</span><span>Evidence item received and entered into inventory as EV-004.</span></div>
+        </div>
+        
+        
+      </div>
+
+    </div>
+  </div>
+  
+
+</div>
+
+<div class="footer">
+  <span>2026-DF-0089 — Evidence Inventory</span>
+  <span>UNCLASSIFIED // FOR OFFICIAL USE ONLY</span>
+  <span>Generated: 2026-03-31 | ForensicReporter v1.0</span>
+</div>
+</body>
+</html>

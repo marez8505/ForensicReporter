@@ -1,0 +1,311 @@
+{
+  "metadata": {
+    "title": "Federal Laws Relevant to Digital Forensic Investigations",
+    "description": "Comprehensive reference of U.S. federal statutes applicable to computer crimes, digital evidence, and cyber investigations.",
+    "last_updated": "2026-01-01",
+    "compiled_by": "ForensicReporter Legal Engine"
+  },
+  "laws": [
+    {
+      "id": "CFAA",
+      "statute": "18 U.S.C. § 1030",
+      "title": "Computer Fraud and Abuse Act (CFAA)",
+      "enacted": "1986",
+      "last_amended": "2008",
+      "summary": "The primary federal anti-hacking statute. Criminalizes unauthorized access to protected computers, exceeding authorized access, and various computer-related frauds and damage.",
+      "relevant_provisions": [
+        {
+          "section": "§ 1030(a)(1)",
+          "description": "Unauthorized access to obtain national security information"
+        },
+        {
+          "section": "§ 1030(a)(2)",
+          "description": "Unauthorized access to obtain financial records, government information, or information from any protected computer"
+        },
+        {
+          "section": "§ 1030(a)(3)",
+          "description": "Unauthorized access to a government computer"
+        },
+        {
+          "section": "§ 1030(a)(4)",
+          "description": "Computer fraud — unauthorized access to further fraud"
+        },
+        {
+          "section": "§ 1030(a)(5)",
+          "description": "Intentional damage to protected computers — transmitting code that causes damage"
+        },
+        {
+          "section": "§ 1030(a)(6)",
+          "description": "Trafficking in passwords"
+        },
+        {
+          "section": "§ 1030(a)(7)",
+          "description": "Threatening to damage a computer or steal data for extortion"
+        }
+      ],
+      "penalties": {
+        "first_offense": "1-10 years imprisonment depending on provision",
+        "repeat_offense": "Up to 20 years imprisonment",
+        "civil_liability": "Civil remedies available under § 1030(g)"
+      },
+      "digital_evidence_notes": "Digital forensic examiners must document unauthorized access evidence including login records, access logs, timestamps, IP addresses, and any modifications to files. Evidence of 'exceeding authorized access' requires careful documentation of the scope of authorized vs. actual access.",
+      "key_definitions": {
+        "protected_computer": "Computer used in or affecting interstate or foreign commerce, including computers connected to the internet",
+        "unauthorized_access": "Access without permission or in a manner that exceeds authorization",
+        "damage": "Any impairment to the integrity or availability of data, a program, a system, or information"
+      }
+    },
+    {
+      "id": "ECPA",
+      "statute": "18 U.S.C. §§ 2510-2522",
+      "title": "Electronic Communications Privacy Act (ECPA)",
+      "enacted": "1986",
+      "last_amended": "2016",
+      "summary": "Extends government restrictions on wiretaps to cover electronic data transmissions. Governs interception of wire, oral, and electronic communications. Consists of three titles: Wiretap Act, Stored Communications Act, and Pen Register Act.",
+      "relevant_provisions": [
+        {
+          "section": "§ 2511",
+          "description": "Prohibition on interception of electronic communications without lawful authority"
+        },
+        {
+          "section": "§ 2516",
+          "description": "Authorization for interception of wire, oral, or electronic communications (wiretap orders)"
+        },
+        {
+          "section": "§ 2518",
+          "description": "Procedure for interception of wire, oral, or electronic communications"
+        },
+        {
+          "section": "§ 2520",
+          "description": "Recovery of civil damages for unlawful interception"
+        }
+      ],
+      "penalties": {
+        "criminal": "Up to 5 years imprisonment per violation",
+        "civil": "Greater of actual damages, $10,000 per violation per day, or punitive damages"
+      },
+      "digital_evidence_notes": "Evidence obtained through unlawful interception is inadmissible. Forensic examiners must verify all electronic surveillance was conducted under proper legal authority. Document the legal authority (wiretap order, consent) for any communications obtained.",
+      "key_definitions": {
+        "electronic_communication": "Any transfer of signs, signals, writing, images, sounds, data, or intelligence transmitted by wire, radio, electromagnetic, photoelectronic, or photooptical system",
+        "intercept": "The aural or other acquisition of the contents of any wire, electronic, or oral communication through the use of any electronic, mechanical, or other device"
+      }
+    },
+    {
+      "id": "SCA",
+      "statute": "18 U.S.C. §§ 2701-2712",
+      "title": "Stored Communications Act (SCA)",
+      "enacted": "1986",
+      "last_amended": "2022",
+      "summary": "Part of ECPA. Governs access to stored wire and electronic communications and transactional records. Prohibits unauthorized access to stored electronic communications held by third-party service providers.",
+      "relevant_provisions": [
+        {
+          "section": "§ 2701",
+          "description": "Unlawful access to stored communications — prohibits unauthorized access to electronic storage"
+        },
+        {
+          "section": "§ 2702",
+          "description": "Voluntary disclosure of customer communications or records — when providers may disclose"
+        },
+        {
+          "section": "§ 2703",
+          "description": "Required disclosure of customer communications or records — compelled disclosure requirements (subpoena, court order, warrant)"
+        },
+        {
+          "section": "§ 2707",
+          "description": "Civil action for violations of SCA"
+        }
+      ],
+      "penalties": {
+        "first_offense": "Up to 1 year imprisonment (access only) or up to 5 years (access for commercial advantage or malicious purposes)",
+        "civil": "Minimum $1,000 statutory damages per violation"
+      },
+      "digital_evidence_notes": "Obtaining stored emails, social media messages, or cloud storage contents from providers requires appropriate legal process. § 2703 establishes a tiered access framework: subscriber info via subpoena, non-content records via court order, content via search warrant (post-Carpenter). Document the exact legal process used to obtain each piece of stored digital evidence.",
+      "key_definitions": {
+        "electronic_storage": "Any temporary, intermediate storage of a wire or electronic communication incidental to transmission, or any storage of such communication by an electronic communication service",
+        "remote_computing_service": "The provision to the public of computer storage or processing services"
+      }
+    },
+    {
+      "id": "WIRE_FRAUD",
+      "statute": "18 U.S.C. § 1343",
+      "title": "Wire Fraud",
+      "enacted": "1952",
+      "last_amended": "1994",
+      "summary": "Criminalizes the use of wire communications (including internet) in furtherance of any scheme to defraud. One of the most broadly applied federal criminal statutes in cyber fraud cases.",
+      "relevant_provisions": [
+        {
+          "section": "§ 1343",
+          "description": "Whoever, having devised any scheme to defraud or to obtain money or property by means of false pretenses, transmits by wire, radio, or television communication in interstate or foreign commerce, any writings, signs, signals, pictures, or sounds for the purpose of executing such scheme"
+        }
+      ],
+      "penalties": {
+        "standard": "Up to 20 years imprisonment per count",
+        "financial_institution": "Up to 30 years imprisonment if affecting a financial institution",
+        "federal_disaster": "Up to 30 years if occurring during a major disaster or emergency"
+      },
+      "digital_evidence_notes": "Wire fraud charges often accompany CFAA violations in cybercrime cases. Digital evidence must establish: (1) existence of a scheme to defraud, (2) use of wire communications, (3) intent to defraud. Email headers, transaction records, IP logs, and financial account records are critical evidence types.",
+      "key_definitions": {
+        "scheme_to_defraud": "A plan, device, or course of action to obtain money or property by false pretenses, representations, or promises",
+        "wire_communication": "Any transmission by means of wire, radio, television, or computer over interstate or foreign commerce"
+      }
+    },
+    {
+      "id": "IDENTITY_THEFT",
+      "statute": "18 U.S.C. §§ 1028, 1028A",
+      "title": "Identity Theft and Aggravated Identity Theft",
+      "enacted": "1998 (§1028), 2004 (§1028A)",
+      "last_amended": "2004",
+      "summary": "§ 1028 criminalizes fraud in connection with identification documents and authentication features. § 1028A creates the offense of aggravated identity theft — using another person's identification during certain felonies.",
+      "relevant_provisions": [
+        {
+          "section": "§ 1028(a)",
+          "description": "Eight specific offenses including producing, transferring, possessing, or using false identification documents"
+        },
+        {
+          "section": "§ 1028A(a)(1)",
+          "description": "Aggravated identity theft: during and in relation to specified felonies, knowingly transfers, possesses, or uses, without lawful authority, a means of identification of another person"
+        }
+      ],
+      "penalties": {
+        "identity_theft_1028": "Up to 15-20 years depending on offense type",
+        "aggravated_1028A": "Mandatory 2-year consecutive sentence added to underlying felony; 5 years for terrorism-related"
+      },
+      "digital_evidence_notes": "Digital forensics in identity theft cases focuses on: PII stored on devices, phishing email artifacts, credential harvesting tools, dark web marketplace communications, cryptocurrency transactions, and account takeover evidence. Hash comparisons between victim PII and discovered data files are critical.",
+      "key_definitions": {
+        "means_of_identification": "Any name or number that may be used, alone or in conjunction with any other information, to identify a specific individual",
+        "authentication_feature": "Any hologram, watermark, certification, symbol, code, image, sequence of numbers or letters, or other feature that either individually or in combination with another feature is used by the issuing authority on an identification document"
+      }
+    },
+    {
+      "id": "MONEY_LAUNDERING",
+      "statute": "18 U.S.C. § 1956",
+      "title": "Laundering of Monetary Instruments",
+      "enacted": "1986",
+      "last_amended": "2009",
+      "summary": "Criminalizes financial transactions that involve the proceeds of specified unlawful activity, conducted with intent to promote that activity, evade taxes, or conceal the nature of the proceeds. Covers cryptocurrency transactions.",
+      "relevant_provisions": [
+        {
+          "section": "§ 1956(a)(1)",
+          "description": "Conducting financial transactions with proceeds of specified unlawful activity"
+        },
+        {
+          "section": "§ 1956(a)(2)",
+          "description": "Transporting monetary instruments or funds internationally"
+        },
+        {
+          "section": "§ 1956(h)",
+          "description": "Conspiracy to commit money laundering"
+        }
+      ],
+      "penalties": {
+        "standard": "Up to 20 years imprisonment",
+        "fine": "Greater of $500,000 or twice the amount of funds involved",
+        "civil_penalty": "Civil forfeiture of property involved"
+      },
+      "digital_evidence_notes": "Cryptocurrency blockchain analysis is a key digital forensic technique for money laundering investigations. Evidence includes: wallet addresses, transaction records, exchange account KYC records, mixing service usage, and layering techniques. Tools like Chainalysis and CipherTrace are standard for blockchain forensics.",
+      "key_definitions": {
+        "specified_unlawful_activity": "Over 200 predicate offenses including drug trafficking, fraud, cybercrime",
+        "financial_transaction": "A transaction involving a financial institution, or involving the movement of funds using a monetary instrument"
+      }
+    },
+    {
+      "id": "CHILD_EXPLOITATION",
+      "statute": "18 U.S.C. § 2252A",
+      "title": "Child Pornography — Certain Activities Relating to Material Involving Sexual Exploitation of Minors",
+      "enacted": "1996",
+      "last_amended": "2008",
+      "summary": "REFERENCE ONLY — Criminalizes the production, distribution, receipt, and possession of child sexual abuse material (CSAM). Digital forensic examiners must follow strict protocols when examining devices suspected of containing CSAM.",
+      "relevant_provisions": [
+        {
+          "section": "§ 2252A(a)",
+          "description": "Production, distribution, receipt, and possession offenses"
+        },
+        {
+          "section": "§ 2252A(b)",
+          "description": "Penalties including mandatory minimums"
+        }
+      ],
+      "penalties": {
+        "production": "15-30 years mandatory minimum",
+        "distribution_receipt": "5-20 years mandatory minimum",
+        "possession": "Up to 10 years"
+      },
+      "digital_evidence_notes": "CRITICAL PROTOCOLS: (1) Examiners must be trained in NCMEC protocols. (2) Evidence must be handled per 18 USC 3509. (3) Hash matching against NCMEC CyberTipline database is standard practice. (4) PhotoDNA and similar tools used for detection. (5) Chain of custody must be meticulously maintained. (6) Limit personnel with access to the minimum necessary.",
+      "key_definitions": {
+        "child_pornography": "Any visual depiction of sexually explicit conduct involving a minor (person under 18 years of age)",
+        "visual_depiction": "Includes undeveloped film and videotape, data stored on computer disk or by electronic means which is capable of conversion into a visual image"
+      }
+    },
+    {
+      "id": "ECONOMIC_ESPIONAGE",
+      "statute": "18 U.S.C. §§ 1831-1839",
+      "title": "Economic Espionage Act",
+      "enacted": "1996",
+      "last_amended": "2016",
+      "summary": "Criminalizes the theft of trade secrets for the benefit of foreign governments (§ 1831) and the theft of trade secrets for commercial advantage (§ 1832 — Defend Trade Secrets Act component).",
+      "relevant_provisions": [
+        {
+          "section": "§ 1831",
+          "description": "Economic espionage — theft of trade secrets for foreign entity benefit"
+        },
+        {
+          "section": "§ 1832",
+          "description": "Theft of trade secrets — for commercial or economic advantage"
+        },
+        {
+          "section": "§ 1839",
+          "description": "Definitions — defines 'trade secret', 'misappropriation', 'owner'"
+        }
+      ],
+      "penalties": {
+        "1831_individual": "Up to 15 years imprisonment, fines up to $5 million",
+        "1831_organization": "Fines up to $10 million or 3x value of trade secret",
+        "1832_individual": "Up to 10 years imprisonment",
+        "1832_organization": "Fines up to $5 million"
+      },
+      "digital_evidence_notes": "Digital forensic evidence in trade secret cases must establish: what constitutes the trade secret, its economic value, reasonable measures taken to maintain secrecy, and the defendant's unauthorized acquisition/use/disclosure. File access logs, USB activity, email exfiltration, cloud upload records, and DLP tool logs are critical evidence types.",
+      "key_definitions": {
+        "trade_secret": "All forms and types of financial, business, scientific, technical, economic, or engineering information with independent economic value that the owner has taken reasonable measures to keep secret",
+        "misappropriation": "Acquisition of a trade secret by improper means or disclosure/use of a trade secret without consent"
+      }
+    },
+    {
+      "id": "TEXAS_COMPUTER_CRIMES",
+      "statute": "Texas Penal Code Chapter 33",
+      "title": "Computer Crimes (Texas State Law)",
+      "enacted": "1985",
+      "last_amended": "2017",
+      "summary": "Texas state computer crime statutes. Criminalizes unauthorized access, harmful access, online solicitation of a minor, and breach of computer security.",
+      "relevant_provisions": [
+        {
+          "section": "§ 33.01",
+          "description": "Definitions — computer, computer network, computer system, computer program, computer security system, effective consent, owner"
+        },
+        {
+          "section": "§ 33.02",
+          "description": "Breach of Computer Security — knowingly accesses a computer, computer network, or computer system without effective consent"
+        },
+        {
+          "section": "§ 33.021",
+          "description": "Online Solicitation of a Minor"
+        },
+        {
+          "section": "§ 33.04",
+          "description": "Assistance by Internet Service Provider"
+        }
+      ],
+      "penalties": {
+        "class_b_misdemeanor": "Class B: basic unauthorized access causing less than $2,500 damage",
+        "class_a_misdemeanor": "Class A: causing $2,500-$30,000 damage or interrupting public safety services",
+        "state_jail_felony": "State Jail: causing $30,000-$150,000 damage",
+        "third_degree_felony": "3rd Degree: causing $150,000-$300,000 damage",
+        "second_degree_felony": "2nd Degree: causing $300,000+ damage"
+      },
+      "digital_evidence_notes": "Texas prosecutions often run concurrent with federal CFAA charges. State jurisdiction applies when the offense occurs in Texas, the victim is in Texas, or the computer is located in Texas. Document all nexus points for jurisdiction determination.",
+      "key_definitions": {
+        "effective_consent": "Consent by a person legally authorized to act for the owner; consent is not effective if induced by deception, coercion, or given by a person the actor knows is not legally authorized",
+        "breach_of_computer_security": "Knowingly accessing a computer, computer network, or computer system without effective consent of the owner"
+      }
+    }
+  ]
+}

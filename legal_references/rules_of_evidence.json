@@ -1,0 +1,154 @@
+{
+  "metadata": {
+    "title": "Federal Rules of Evidence — Digital Forensics Reference",
+    "description": "Key Federal Rules of Evidence applicable to digital forensic examinations, electronic evidence admissibility, and expert testimony.",
+    "last_updated": "2026-01-01",
+    "source": "Federal Rules of Evidence, as amended through December 1, 2023",
+    "compiled_by": "ForensicReporter Legal Engine"
+  },
+  "rules": [
+    {
+      "id": "FRE_401",
+      "rule": "FRE 401",
+      "title": "Test for Relevant Evidence",
+      "text": "Evidence is relevant if: (a) it has any tendency to make a fact more or less probable than it would be without the evidence; and (b) the fact is of consequence in determining the action.",
+      "digital_forensics_application": "Digital evidence must be shown to be relevant to the facts at issue. A deleted file found on a defendant's computer is relevant if it tends to make a fact of consequence more or less probable. Examiners must articulate the relevance of each piece of digital evidence in their reports.",
+      "practical_notes": "The threshold for relevance is low — 'any tendency' is the standard. However, forensic examiners should still clearly explain the connection between digital evidence and the facts of the case in their reports.",
+      "related_rules": ["FRE 402", "FRE 403"]
+    },
+    {
+      "id": "FRE_402",
+      "rule": "FRE 402",
+      "title": "General Admissibility of Relevant Evidence",
+      "text": "Relevant evidence is admissible unless any of the following provides otherwise: the United States Constitution; a federal statute; these rules; or other rules prescribed by the Supreme Court. Irrelevant evidence is not admissible.",
+      "digital_forensics_application": "All relevant digital evidence is admissible unless excluded by another rule (e.g., FRE 403 unfair prejudice, FRE 702 lack of qualification, or constitutional violations such as Fourth Amendment search and seizure issues).",
+      "practical_notes": "Constitutional exclusions (Fourth Amendment, Fifth Amendment) are the most common grounds for excluding digital evidence. Always document the legal authority under which digital evidence was seized.",
+      "related_rules": ["FRE 401", "FRE 403"]
+    },
+    {
+      "id": "FRE_403",
+      "rule": "FRE 403",
+      "title": "Excluding Relevant Evidence for Prejudice, Confusion, Waste of Time, or Other Reasons",
+      "text": "The court may exclude relevant evidence if its probative value is substantially outweighed by a danger of one or more of the following: unfair prejudice, confusing the issues, misleading the jury, undue delay, wasting time, or needlessly presenting cumulative evidence.",
+      "digital_forensics_application": "Courts may exclude digital evidence that, while relevant, is unduly prejudicial. Graphic visual evidence (e.g., CSAM) is often subject to FRE 403 balancing. Forensic examiners should present evidence objectively and avoid inflammatory language in reports.",
+      "practical_notes": "Large volumes of duplicate digital evidence may be challenged as cumulative under FRE 403. Forensic reports should focus on the most probative evidence items rather than exhaustive dumps of raw data.",
+      "related_rules": ["FRE 401", "FRE 402"]
+    },
+    {
+      "id": "FRE_702",
+      "rule": "FRE 702",
+      "title": "Testimony by Expert Witnesses (Daubert Standard)",
+      "text": "A witness who is qualified as an expert by knowledge, skill, experience, training, or education may testify in the form of an opinion or otherwise if the proponent demonstrates to the court that it is more likely than not that: (a) the expert's scientific, technical, or other specialized knowledge will help the trier of fact to understand the evidence or to determine a fact in issue; (b) the testimony is based on sufficient facts or data; (c) the testimony is the product of reliable principles and methods; and (d) the expert's opinion reflects a reliable application of the principles and methods to the facts of the case.",
+      "digital_forensics_application": "Digital forensic examiners testifying as expert witnesses must satisfy all four Daubert criteria. They must be qualified (certifications, training, experience), use sufficient data (complete forensic images, not partial), apply reliable methods (industry-standard tools, documented procedures), and correctly apply methods to the specific case.",
+      "daubert_factors": [
+        "Whether the theory or technique has been tested",
+        "Whether it has been subjected to peer review and publication",
+        "Known or potential error rate",
+        "Existence and maintenance of standards controlling technique",
+        "Whether the technique has been generally accepted in the relevant scientific community"
+      ],
+      "practical_notes": "Forensic examiners should: (1) Clearly document all certifications and experience in expert reports. (2) Use industry-standard, validated tools (EnCase, FTK, Autopsy). (3) Document the methodology step by step. (4) Acknowledge limitations and potential error rates. (5) Reference peer-reviewed forensic literature supporting methods used.",
+      "related_rules": ["FRE 703", "FRE 704", "FRE 705"],
+      "key_cases": ["Daubert v. Merrell Dow Pharmaceuticals (1993)", "Kumho Tire Co. v. Carmichael (1999)"]
+    },
+    {
+      "id": "FRE_703",
+      "rule": "FRE 703",
+      "title": "Bases of an Expert's Opinion Testimony",
+      "text": "An expert may base an opinion on facts or data in the case that the expert has been made aware of or personally observed. If experts in the particular field would reasonably rely on those kinds of facts or data in forming an opinion on the subject, they need not be admissible for the opinion to be admitted.",
+      "digital_forensics_application": "Forensic examiners may rely on forensic tool reports, automated analysis results, and hash database lookups that are not themselves admitted into evidence, provided such reliance is standard in the field.",
+      "practical_notes": "Document all sources of information relied upon in forming opinions, including tool outputs, vendor documentation, and reference databases.",
+      "related_rules": ["FRE 702", "FRE 705"]
+    },
+    {
+      "id": "FRE_801_807",
+      "rule": "FRE 801-807",
+      "title": "Hearsay and Exceptions",
+      "text": "FRE 801 defines hearsay as an out-of-court statement offered to prove the truth of the matter asserted. FRE 802 makes hearsay generally inadmissible. FRE 803-807 provide numerous exceptions.",
+      "digital_forensics_application": "Computer-generated records that contain no human statements (e.g., automatically generated log files, system timestamps, router logs) are generally not hearsay because they are not 'statements' by a person. Human-generated digital communications (emails, texts, chat logs) may be hearsay but often qualify under exceptions.",
+      "relevant_exceptions": {
+        "FRE_803_6": "Business Records Exception — Records kept in the course of regularly conducted activity. Computer logs and business system records often qualify.",
+        "FRE_803_8": "Public Records Exception — Records of public agencies. Government agency digital records.",
+        "FRE_807": "Residual Exception — Trustworthy statements not covered by other exceptions."
+      },
+      "practical_notes": "To admit digital records under the business records exception, a qualified witness (often the system administrator or records custodian) must testify that: (1) the record was made at or near the time of the event, (2) by someone with knowledge, (3) kept in the course of a regularly conducted business activity, (4) making the record was a regular practice.",
+      "related_rules": ["FRE 901", "FRE 1001"]
+    },
+    {
+      "id": "FRE_901",
+      "rule": "FRE 901",
+      "title": "Authenticating or Identifying Evidence",
+      "text": "To satisfy the requirement of authenticating or identifying an item of evidence, the proponent must produce evidence sufficient to support a finding that the item is what the proponent claims it is. FRE 901(b) provides a non-exhaustive list of authentication methods.",
+      "digital_forensics_application": "Digital evidence must be authenticated before admission. Forensic examiners provide authentication through: (1) hash value verification (MD5/SHA-256) showing the copy matches the original, (2) chain of custody documentation, (3) testimony about how evidence was collected and preserved, (4) metadata analysis confirming origin.",
+      "authentication_methods_for_digital_evidence": [
+        {
+          "method": "Hash Value Verification",
+          "description": "Cryptographic hash (MD5, SHA-1, SHA-256) matches the original, proving the copy is identical and unmodified",
+          "rule_basis": "FRE 901(b)(9) — Process or System"
+        },
+        {
+          "method": "Chain of Custody",
+          "description": "Documented record of every person who handled the evidence from seizure to trial",
+          "rule_basis": "FRE 901(b)(1) — Testimony of Witness with Knowledge"
+        },
+        {
+          "method": "Distinctive Characteristics",
+          "description": "Metadata, file properties, unique content identifying the document's source",
+          "rule_basis": "FRE 901(b)(4) — Distinctive Characteristics"
+        },
+        {
+          "method": "Email Header Analysis",
+          "description": "IP addresses, server routing, timestamps in email headers confirming sender and route",
+          "rule_basis": "FRE 901(b)(4) — Distinctive Characteristics"
+        },
+        {
+          "method": "System Process or Output",
+          "description": "Testimony explaining the process or system used and showing it produces accurate results",
+          "rule_basis": "FRE 901(b)(9) — Process or System"
+        }
+      ],
+      "practical_notes": "Hash verification is the gold standard for digital evidence authentication. Always calculate MD5 AND SHA-256 hashes at acquisition and verify again before examination. Document hash values in the chain of custody form and forensic report.",
+      "related_rules": ["FRE 902", "FRE 1001"]
+    },
+    {
+      "id": "FRE_902",
+      "rule": "FRE 902",
+      "title": "Evidence That Is Self-Authenticating",
+      "text": "FRE 902(13) and 902(14) (added 2017) specifically address digital evidence: (13) Certified Records Generated by an Electronic Process or System, and (14) Certified Data Copied from an Electronic Device, Storage Medium, or File.",
+      "digital_forensics_application": "Under FRE 902(13) and (14), digital evidence can be self-authenticating if accompanied by a written certification from a qualified person attesting that: the evidence accurately reflects the information on the device/system, the process is reliable, and the certifier is qualified.",
+      "practical_notes": "Forensic examiners should include written certifications with reports. This allows digital evidence to be authenticated without calling the examiner as a live witness at every proceeding, reducing time and expense.",
+      "related_rules": ["FRE 901", "FRE 1001"]
+    },
+    {
+      "id": "FRE_1001_1008",
+      "rule": "FRE 1001-1008",
+      "title": "The Best Evidence Rule (Originals and Duplicates)",
+      "text": "FRE 1001-1008 governs the requirement to produce original writings, recordings, and photographs. FRE 1003 provides that a duplicate is admissible to the same extent as the original unless a genuine question is raised about the original's authenticity or it would be unfair to admit the duplicate.",
+      "digital_forensics_application": "The Best Evidence Rule is critical for digital evidence. Key provisions for digital forensics:",
+      "digital_evidence_provisions": {
+        "FRE_1001": {
+          "rule": "FRE 1001 — Definitions",
+          "description": "FRE 1001(d) defines 'original' for electronically stored information as 'any printout — or other output readable by sight — if it accurately reflects the information.' A forensic image is an 'original' if it accurately reflects the source media.",
+          "practical_note": "A verified forensic image (confirmed by hash values) is treated as an original under FRE 1001."
+        },
+        "FRE_1002": {
+          "rule": "FRE 1002 — Requirement of the Original",
+          "description": "To prove the content of a writing, recording, or photograph, the original is required.",
+          "practical_note": "For digital evidence, this means using a verified forensic copy rather than describing evidence from memory."
+        },
+        "FRE_1003": {
+          "rule": "FRE 1003 — Admissibility of Duplicates",
+          "description": "A duplicate is admissible to the same extent as the original unless a genuine question is raised about the original's authenticity or it would be unfair to admit the duplicate.",
+          "practical_note": "Forensic images (duplicates) are generally admissible as originals when hash verification proves accuracy. This is the standard practice in digital forensics."
+        },
+        "FRE_1004": {
+          "rule": "FRE 1004 — Admissibility of Other Evidence of Content",
+          "description": "An original is not required when it is lost, destroyed, unobtainable, or in the possession of the opponent.",
+          "practical_note": "If original media is destroyed (e.g., hard drive failure), evidence of its contents (screenshots, logs, witness testimony) may be admissible."
+        }
+      },
+      "practical_notes": "Best practice: Always use verified forensic images (bit-for-bit copies with matching hash values) as 'originals.' Never work from original evidence media directly. Document that the forensic image accurately represents the original through hash verification in the forensic report.",
+      "related_rules": ["FRE 901", "FRE 902"]
+    }
+  ]
+}
