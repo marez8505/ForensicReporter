@@ -16,15 +16,20 @@ from .finding_manager import FindingManager, Finding
 from .evidence_tracker import EvidenceTracker
 from .timeline_builder import TimelineBuilder
 from .legal_engine import LegalEngine
-from .utils import ensure_dir, now_date, now_display, sort_findings_by_severity
+from .utils import (
+    ensure_dir,
+    now_date,
+    now_display,
+    safe_output_path,
+    sort_findings_by_severity,
+    TEMPLATES_DIR,
+)
 
 try:
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     HAS_JINJA = True
 except ImportError:
     HAS_JINJA = False
-
-from .utils import TEMPLATES_DIR
 
 
 class WitnessReportGenerator:
@@ -82,7 +87,6 @@ class WitnessReportGenerator:
         Path
             Path to the generated report file
         """
-        from datetime import datetime
         import json
 
         output_format = output_format.lower().strip()
@@ -94,11 +98,8 @@ class WitnessReportGenerator:
 
         ctx = self._build_context(case_number)
 
-        safe_case = case_number.replace("/", "-").replace(" ", "_")
-        prefix = filename_prefix or f"{safe_case}_witness"
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"{prefix}_{timestamp}.{output_format}"
-        output_path = out_dir / filename
+        prefix = filename_prefix or f"{case_number}_witness"
+        output_path = safe_output_path(out_dir, prefix, "witness", output_format)
 
         if output_format == "html":
             self._render_html(ctx, output_path)

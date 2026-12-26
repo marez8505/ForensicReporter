@@ -63,6 +63,39 @@ def _safe_filename(name: str) -> str:
     return re.sub(r"[^\w\-]", "_", name)
 
 
+WINDOWS_DEVICE_NAMES = {
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+}
+
+
+def safe_output_path(
+    out_dir: Path | str,
+    prefix: str,
+    report_type: str,
+    output_format: str,
+) -> Path:
+    """Build a report path that cannot escape ``out_dir``.
+
+    A caller-supplied prefix is reduced to a single safe filename component
+    (path separators, drive letters, and parent references are neutralized),
+    and the resolved parent is checked against the resolved output directory
+    as defense in depth.
+    """
+    out_dir = Path(out_dir)
+    ensure_dir(out_dir)
+    stem = _safe_filename(prefix or report_type)
+    if not stem or stem.split(".")[0].upper() in WINDOWS_DEVICE_NAMES:
+        stem = _safe_filename(report_type) or "report"
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f"{stem}_{timestamp}.{output_format}"
+    candidate = out_dir / filename
+    if candidate.resolve().parent != out_dir.resolve():
+        raise ValueError("Refusing to write a report outside the output directory")
+    return candidate
+
+
 # ---------------------------------------------------------------------------
 # Timestamp helpers
 # ---------------------------------------------------------------------------
