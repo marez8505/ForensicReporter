@@ -11,7 +11,6 @@ and investigation timeline reports in HTML and JSON formats.
 from __future__ import annotations
 
 import json
-from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -30,6 +29,7 @@ from .utils import (
     ensure_dir,
     now_date,
     now_display,
+    safe_output_path,
     SEVERITY_COLORS,
     SEVERITY_LABELS,
     sort_findings_by_severity,
@@ -128,12 +128,10 @@ class ReportGenerator:
         # Build report data
         ctx = self._build_context(case_number, report_type)
 
-        # Generate filename
-        safe_case = case_number.replace("/", "-").replace(" ", "_")
-        prefix = filename_prefix or f"{safe_case}_{report_type}"
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"{prefix}_{timestamp}.{output_format}"
-        output_path = out_dir / filename
+        # Generate the filename inside out_dir; the prefix is sanitized and the
+        # resolved path is checked so it cannot escape the output directory.
+        prefix = filename_prefix or f"{case_number}_{report_type}"
+        output_path = safe_output_path(out_dir, prefix, report_type, output_format)
 
         if output_format == "html":
             self._render_html(report_type, ctx, output_path)

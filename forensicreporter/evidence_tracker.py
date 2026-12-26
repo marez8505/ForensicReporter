@@ -10,9 +10,11 @@ Evidence items are embedded in the case JSON file.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Dict, List, Optional
 
 from .utils import (
+    compute_file_hash,
     generate_id,
     now_iso,
     now_display,
@@ -344,21 +346,79 @@ class EvidenceTracker:
         examiner: str,
         verification_method: str = "SHA-256",
     ) -> EvidenceItem:
-        """Record that hash verification was performed successfully."""
+        """Verify the forensic image digest and record the result.
+
+        The item's ``forensic_image_path`` is hashed and compared with the
+        stored ``forensic_image_hash_sha256``. Verification fails closed: if
+        no image path, no expected digest, no image file, or an unsupported
+        algorithm is present, the item is marked unverified and the
+        chain-of-custody entry says so. This replaces the previous behavior
+        of marking every item verified without computing a digest.
+        """
         case = self._case_manager.load_case(case_number)
         for i, e in enumerate(case.evidence_items):
             if e.get("evidence_id") == evidence_id or e.get("item_number") == evidence_id:
-                e["hash_verified"] = True
+                algo_name = (verification_method or "").strip().upper()
+                algo = {"SHA-256": "sha256", "SHA256": "sha256"}.get(algo_name)
+                image_path = e.get("forensic_image_path") or ""
+                expected = (e.get("forensic_image_hash_sha256") or "").strip().lower()
+
+                verified = False
+                if algo is None:
+                    detail = (
+                        "Hash verification not performed: unsupported algorithm "
+                        f"{verification_method!r}; only SHA-256 forensic image "
+                        "digests are stored."
+                    )
+                elif not image_path:
+                    detail = (
+                        "Hash verification not performed: no forensic image path "
+                        "is recorded for this item."
+                    )
+                elif not expected:
+                    detail = (
+                        "Hash verification not performed: no expected SHA-256 "
+                        "digest is recorded for the forensic image."
+                    )
+                elif not Path(image_path).is_file():
+                    detail = (
+                        "Hash verification not performed: forensic image not "
+                        f"found at {image_path!r}."
+                    )
+                else:
+                    actual = compute_file_hash(image_path, algo)
+                    if actual == expected:
+                        verified = True
+                        detail = (
+                            "Hash verification performed using SHA-256; "
+                            f"digest matches ({actual})."
+                        )
+                    else:
+                        detail = (
+                            "Hash verification FAILED using SHA-256: "
+                            f"expected {expected}, computed {actual}."
+                        )
+
+                e["hash_verified"] = verified
                 e["hash_verification_date"] = now_iso()
                 e["updated_at"] = now_iso()
 
-                # Add CoC entry for hash verification
+                if verified:
+                    action = "HASH_VERIFIED"
+                    condition = "Verified intact"
+                elif algo is not None and image_path and expected and Path(image_path).is_file():
+                    action = "HASH_MISMATCH"
+                    condition = "Mismatch - do not use"
+                else:
+                    action = "HASH_NOT_VERIFIED"
+                    condition = "Not verified"
+
                 entry = ChainOfCustodyEntry(
-                    action="HASH_VERIFIED",
+                    action=action,
                     date_time=now_iso(),
                     performed_by=examiner,
-                    notes=f"Hash verification performed using {verification_method}. Integrity confirmed.",
-                    condition="Verified intact",
+                    notes=detail,
+                    condition=condition,
                 )
                 e.setdefault("chain_of_custody", []).append(entry.to_dict())
                 case.evidence_items[i] = e
